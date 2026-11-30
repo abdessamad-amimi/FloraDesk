@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- css -->
+    <link rel="stylesheet" href="style/style.css">
+
+    <!-- js -->
+    <script src="js/main.js" type="module"></script>
+
+    <!-- font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="#accueil" class="brand">
+            <h1>
+                <span class="brand-name">FLORADESK</span>
+                <span class="brand-sub">GESTION DE PÉPINIÈRE</span>
+            </h1>
+        </a>
+
+        <!-- Phone: select -->
+        <nav class="mobile-nav" aria-label="Navigation principale (mobile)">
+            <label for="sections" class="sr-only">Aller à la section</label>
+            <select name="sections" id="sections">
+                <option value="accueil">Accueil</option>
+                <option value="plantes">Plantes</option>
+                <option value="meteo">Météo</option>
+            </select>
+        </nav>
+
+        <!-- Tablet + desktop: navbar -->
+        <nav class="main-nav" aria-label="Navigation principale">
+            <ul>
+                <li><a href="#accueil" aria-current="page">Accueil</a></li>
+                <li><a href="#plantes">Plantes</a></li>
+                <li><a href="#meteo">Météo</a></li>
+            </ul>
+        </nav>
+    </header>
+</body>
+
+</html>
