@@ -1,3 +1,17 @@
+import { AfficherPlants } from "./ui/cards.js";
+
+async function getPlants() {
+    const reponse = await fetch("data/plants.json");
+    return await reponse.json();
+}
+
+const data = await getPlants();
+const plants = data.plants;
+
+const plantCard = document.querySelector(".plants-grid");
+
+AfficherPlants(plants, plantCard);
+
 async function getWeather(city) {
 
     const params = {
