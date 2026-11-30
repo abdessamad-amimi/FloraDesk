@@ -119,8 +119,44 @@
                         <h2>Inventaire des plantes</h2>
                         <p>Consultez et gérez vos plantes</p>
                     </div>
-                    <span class="plants-count">1 plante</span>
+                    <span class="plants-count" aria-live="polite">1 plante</span>
                 </div>
+
+                <!-- ===== NEW: search / filter / sort ===== -->
+                <form class="filters" id="filters" role="search" autocomplete="off">
+                    <div class="filter-field search">
+                        <label for="searchInput">Rechercher</label>
+                        <input type="search" id="searchInput"
+                            placeholder="Nom commun ou scientifique (ex. menthe, Mentha spicata)">
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="categoryFilter">Catégorie</label>
+                        <select id="categoryFilter">
+                            <option value="">Toutes les catégories</option>
+                            <option>Plante d'intérieur</option>
+                            <option>Aromatique</option>
+                            <option>Arbre fruitier</option>
+                            <option>Succulente</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="sortSelect">Trier par</label>
+                        <select id="sortSelect">
+                            <option value="">Ordre d'origine</option>
+                            <option value="name-asc">Nom (A → Z)</option>
+                            <option value="name-desc">Nom (Z → A)</option>
+                            <option value="price-asc">Prix croissant</option>
+                            <option value="price-desc">Prix décroissant</option>
+                            <option value="qty-asc">Stock croissant</option>
+                            <option value="qty-desc">Stock décroissant</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn-reset" id="resetFilters">Réinitialiser</button>
+                </form>
+                <!-- ===== /NEW ===== -->
 
                 <div class="plants-grid">
 
@@ -170,9 +206,21 @@
                     </div>
 
                 </div>
+
+                <!-- ===== NEW: empty state ===== -->
+                <div class="empty-state" id="emptyState" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z" />
+                        <path d="M2 21c0-3 1.9-5.7 5-7" />
+                    </svg>
+                    <h3 id="emptyTitle"></h3>
+                    <p id="emptyText"></p>
+                    <button type="button" class="btn-reset" id="emptyReset" hidden>Effacer les filtres</button>
+                </div>
+                <!-- ===== /NEW ===== -->
             </article>
         </section>
-
 
     </main>
 </body>
