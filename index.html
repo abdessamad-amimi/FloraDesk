@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="style/index.css">
 
     <!-- js -->
-    <script src="js/main.js" type="module"></script>
+    <script src="src/main.js" type="module"></script>
 
     <!-- font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,15 +47,15 @@
     <main>
 
         <!-- City search -->
-        
+
 
         <!-- Current weather -->
         <section class="current-weather">
             <form class="search-form">
-            <label for="city-input" class="sr-only">City name</label>
-            <input type="text" id="city-input" placeholder="Enter a city name...">
-            <button type="submit">Search</button>
-        </form>
+                <label for="city-input" class="sr-only">City name</label>
+                <input type="text" id="city-input" placeholder="Enter a city name...">
+                <button type="submit">Search</button>
+            </form>
 
             <div class="location-header">
                 <h2>Youssoufia, Morocco</h2>
@@ -118,7 +118,7 @@
                 <article>
                     <p>TOTAL DES PLANTES</p>
                     <h4>1200</h4>
-                    <span style="color: #296145;">+ 8,2 % par rapport au mois dernier</span>
+                    <span style="color: #296145;">Toutes les variétés de plantes enregistrées</span>
                 </article>
 
                 <article>
@@ -141,76 +141,78 @@
             </div>
 
 
-            <div class="stock-alerts">
-                <div class="alerts-header">
-                    <h2>Alert de stock</h2>
-                    <span class="alert-count">Stock critique</span>
+            <div class="stock-stats">
+                <div class="stock-alerts">
+                    <div class="alerts-header">
+                        <h2>Alert de stock</h2>
+                        <span class="alert-count">Stock critique</span>
+                    </div>
+
+                    <div class="alert-item">
+                        <div class="alert-info">
+                            <h3>Monstera deliciosa</h3>
+                        </div>
+                        <span class="alert-status">Stock: 0</span>
+                    </div>
+
+                    <div class="alert-item">
+                        <div class="alert-info">
+                            <h3>Ficus lyrata</h3>
+                        </div>
+                        <span class="alert-status">Stock: 0</span>
+                    </div>
+
+                    <div class="alert-item">
+                        <div class="alert-info">
+                            <h3>Lavande</h3>
+                        </div>
+                        <span class="alert-status">Stock: 0</span>
+                    </div>
                 </div>
 
-                <div class="alert-item">
-                    <div class="alert-info">
-                        <h3>Monstera deliciosa</h3>
-                    </div>
-                    <span class="alert-status">Stock: 0</span>
-                </div>
+                <section class="card overview" aria-labelledby="overview-title">
+                    <h2 id="overview-title">Aperçu de l'inventaire</h2>
+                    <p class="card-sub">Répartition du stock par catégorie</p>
 
-                <div class="alert-item">
-                    <div class="alert-info">
-                        <h3>Ficus lyrata</h3>
-                    </div>
-                    <span class="alert-status">Stock: 0</span>
-                </div>
-
-                <div class="alert-item">
-                    <div class="alert-info">
-                        <h3>Lavande</h3>
-                    </div>
-                    <span class="alert-status">Stock: 0</span>
-                </div>
+                    <ul class="bars">
+                        <li class="bar-row">
+                            <span class="bar-label">Aromatique</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="--c:#296145; width:78%"></div>
+                            </div>
+                            <span class="bar-value">78%</span>
+                        </li>
+                        <li class="bar-row">
+                            <span class="bar-label">Plante d'intérieur</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="--c:#44875f; width:58%"></div>
+                            </div>
+                            <span class="bar-value">58%</span>
+                        </li>
+                        <li class="bar-row">
+                            <span class="bar-label">Arbre fruitier</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="--c:#adc796; width:42%"></div>
+                            </div>
+                            <span class="bar-value">42%</span>
+                        </li>
+                        <li class="bar-row">
+                            <span class="bar-label">Succulente</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="--c:#d4b97a; width:29%"></div>
+                            </div>
+                            <span class="bar-value">29%</span>
+                        </li>
+                        <li class="bar-row">
+                            <span class="bar-label">Plante ornementale</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="--c:#d69c84; width:19%"></div>
+                            </div>
+                            <span class="bar-value">19%</span>
+                        </li>
+                    </ul>
+                </section>
             </div>
-
-            <section class="card overview" aria-labelledby="overview-title">
-                <h2 id="overview-title">Aperçu de l'inventaire</h2>
-                <p class="card-sub">Répartition du stock par catégorie</p>
-
-                <ul class="bars">
-                    <li class="bar-row">
-                        <span class="bar-label">Aromatique</span>
-                        <div class="bar-track">
-                            <div class="bar-fill" style="--c:#296145; width:78%"></div>
-                        </div>
-                        <span class="bar-value">78%</span>
-                    </li>
-                    <li class="bar-row">
-                        <span class="bar-label">Plante d'intérieur</span>
-                        <div class="bar-track">
-                            <div class="bar-fill" style="--c:#44875f; width:58%"></div>
-                        </div>
-                        <span class="bar-value">58%</span>
-                    </li>
-                    <li class="bar-row">
-                        <span class="bar-label">Arbre fruitier</span>
-                        <div class="bar-track">
-                            <div class="bar-fill" style="--c:#adc796; width:42%"></div>
-                        </div>
-                        <span class="bar-value">42%</span>
-                    </li>
-                    <li class="bar-row">
-                        <span class="bar-label">Succulente</span>
-                        <div class="bar-track">
-                            <div class="bar-fill" style="--c:#d4b97a; width:29%"></div>
-                        </div>
-                        <span class="bar-value">29%</span>
-                    </li>
-                    <li class="bar-row">
-                        <span class="bar-label">Plante ornementale</span>
-                        <div class="bar-track">
-                            <div class="bar-fill" style="--c:#d69c84; width:19%"></div>
-                        </div>
-                        <span class="bar-value">19%</span>
-                    </li>
-                </ul>
-            </section>
 
         </section>
     </main>

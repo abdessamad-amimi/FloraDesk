@@ -1,4 +1,4 @@
-import { AfficherPlants } from "./ui/cards.js";
+
 
 async function getPlants() {
     const reponse = await fetch("data/plants.json");
@@ -6,11 +6,21 @@ async function getPlants() {
 }
 
 const data = await getPlants();
-const plants = data.plants;
+let plants = data.plants;
 
-const plantCard = document.querySelector(".plants-grid");
+let totalPlants = 0;
 
-AfficherPlants(plants, plantCard);
+let valeurStock = 0;
+
+let stockCritique = [];
+
+function CalculerStats() {
+    totalPlants = plants.reduce((acc, val) => acc + val.quantity, 0);
+
+    valeurStock = plants.reduce((acc, val) => acc + val.quantity * val.price, 0);
+
+    stockCritique = [];
+}
 
 async function getWeather(city) {
 
@@ -53,9 +63,8 @@ async function getWeather(city) {
 
 const select = document.getElementById('sections');
 
-// go to the chosen page
 select.addEventListener('change', (e) => {
-  window.location.href = e.target.value;
+    window.location.href = e.target.value;
 });
 
 const current = location.pathname.split('/').pop() || 'index.html';

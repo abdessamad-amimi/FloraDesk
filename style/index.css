@@ -15,7 +15,7 @@ body {
     background: #f7f7f0;
 }
 
-header{
+header {
     background-color: var(--white);
 }
 
@@ -446,6 +446,12 @@ main {
     color: #1a2921;
 }
 
+.stock-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
 /* ---------- tablet / desktop ---------- */
 @media (min-width: 768px) {
     .search-form {
@@ -533,6 +539,27 @@ main {
     .brand-sub {
         font-size: 10px;
     }
+
+    .statistiques {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .statistiques article {
+        height: max-content;
+        padding: 16px;
+    }
+
+    .statistiques article p {
+        font-size: 11px;
+    }
+
+    .statistiques article h4 {
+        font-size: 16px;
+    }
+
+    .statistiques article span {
+        font-size: 10px;
+    }
 }
 
 /* ---------- desktop (1024px and up) ---------- */
@@ -550,5 +577,40 @@ main {
     .main-nav a {
         padding: 0 20px;
         font-size: 15px;
+    }
+
+    .statistiques {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .statistiques article {
+        height: max-content;
+        padding: 16px;
+    }
+
+    .statistiques article p {
+        font-size: 14px;
+    }
+
+    .statistiques article h4 {
+        font-size: 20px;
+    }
+
+    .statistiques article span {
+        font-size: 12px;
+    }
+
+    .stock-stats {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .stock-alerts{
+        width: 30%;
+    }
+
+    .overview{
+        width: 70%;
     }
 }

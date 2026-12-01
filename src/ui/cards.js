@@ -4,7 +4,6 @@ export function AfficherPlants(data, container) {
         const plantCard = document.createElement("div");
         plantCard.classList.add("plant-card");
 
-        // Plant image container
         const plantImage = document.createElement("div");
         plantImage.classList.add("plant-image");
 
@@ -18,11 +17,9 @@ export function AfficherPlants(data, container) {
 
         plantImage.append(img, plantCategory);
 
-        // Plant content
         const plantContent = document.createElement("div");
         plantContent.classList.add("plant-content");
 
-        // Plant title
         const plantTitle = document.createElement("div");
         plantTitle.classList.add("plant-title");
 
@@ -54,7 +51,6 @@ export function AfficherPlants(data, container) {
 
         plantTitle.append(titleInfo, stockStatus);
 
-        // Plant details
         const plantDetails = document.createElement("div");
         plantDetails.classList.add("plant-details");
 
@@ -80,7 +76,6 @@ export function AfficherPlants(data, container) {
 
         plantDetails.append(exposure, watering);
 
-        // Plant footer
         const plantFooter = document.createElement("div");
         plantFooter.classList.add("plant-footer");
 
@@ -107,7 +102,6 @@ export function AfficherPlants(data, container) {
 
         plantFooter.append(quantity, plantPrice);
 
-        // Plant actions
         const plantActions = document.createElement("div");
         plantActions.classList.add("plant-actions");
 
@@ -123,7 +117,6 @@ export function AfficherPlants(data, container) {
 
         plantActions.append(editButton, deleteButton);
 
-        // Assemble plant content
         plantContent.append(
             plantTitle,
             plantDetails,
@@ -131,10 +124,8 @@ export function AfficherPlants(data, container) {
             plantActions
         );
 
-        // Assemble the complete card
         plantCard.append(plantImage, plantContent);
 
-        // Add card to your plants container
         container.append(plantCard);
     });
 
