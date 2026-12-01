@@ -8,19 +8,96 @@ async function getPlants() {
 const data = await getPlants();
 let plants = data.plants;
 
+const totalLabel = document.querySelector("#total");
+const totalValeurLabel = document.querySelector("#totalValeur");
+const totalCritiqueLabel = document.querySelector("#totalCritique");
+const totalCategoryLabel = document.querySelector("#totalCategory");
+
+const stockAlerts = document.querySelector(".stock-alerts");
+
 let totalPlants = 0;
 
 let valeurStock = 0;
 
 let stockCritique = [];
 
+let totalCritique = 0;
+
+let aromatique = 0;
+let interieur = 0;
+let fruitière = 0;
+let succelente = 0;
+let ornemental = 0;
+
+function InitializeAll() {
+    totalPlants = 0;
+
+    valeurStock = 0;
+
+    stockCritique = [];
+
+    totalCritique = 0;
+
+    aromatique = 0;
+    interieur = 0;
+    fruitière = 0;
+    succelente = 0;
+    ornemental = 0;
+}
+
 function CalculerStats() {
+    InitializeAll();
+
     totalPlants = plants.reduce((acc, val) => acc + val.quantity, 0);
 
     valeurStock = plants.reduce((acc, val) => acc + val.quantity * val.price, 0);
 
     stockCritique = [];
+
+    plants.forEach(plant => {
+        if (plant.quantity <= 5) stockCritique.push(plant)
+    });
+
+    totalCritique = stockCritique.reduce((acc, val) => acc + val.quantity, 0);
+
+    plants.forEach(plant => {
+        if (plant.category === "Aromatique") aromatique++;
+        if (plant.category === "Plante d'intérieur") interieur++;
+        if (plant.category === "Arbre fruitier") fruitière++;
+        if (plant.category === "Succulente") succelente++;
+        if (plant.category === "Plante ornementale") ornemental++;
+    })
 }
+
+function ShowCritique(critique) {
+    stockAlerts.replaceChildren();
+
+    stockAlerts.innerHTML += `
+            <div class="alerts-header">
+                <h2>Alert de stock</h2>
+                <span class="alert-count">Stock critique</span>
+            </div>
+        `
+
+    critique.forEach(c => {
+        stockAlerts.innerHTML += `
+            <div class="alert-item">
+                <div class="alert-info">
+                    <h3>${c.name}</h3>
+                </div>
+                <span class="alert-status">Stock: ${c.quantity}</span>
+            </div>
+        `
+    })
+}
+
+CalculerStats();
+
+totalLabel.textContent = totalPlants;
+totalValeurLabel.textContent = valeurStock;
+totalCritiqueLabel.textContent = totalCritique;
+
+ShowCritique(stockCritique);
 
 async function getWeather(city) {
 
