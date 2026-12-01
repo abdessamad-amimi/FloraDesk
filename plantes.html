@@ -10,12 +10,14 @@
     <link rel="stylesheet" href="style/plantes.css">
 
     <!-- js -->
-    <script src="src/main.js" type="module"></script>
+    <script src="src/plants.js" type="module"></script>
 
     <!-- font Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
 </head>
 
 <body>
@@ -27,7 +29,6 @@
             </h1>
         </a>
 
-        <!-- Phone: select -->
         <nav class="mobile-nav" aria-label="Navigation principale (mobile)">
             <label for="sections" class="sr-only">Aller à la section</label>
             <select name="sections" id="sections">
@@ -36,7 +37,6 @@
             </select>
         </nav>
 
-        <!-- Tablet + desktop: navbar -->
         <nav class="main-nav" aria-label="Navigation principale">
             <ul>
                 <li><a href="index.html">Dashboard</a></li>
@@ -53,17 +53,22 @@
                 <p>Remplissez les informations de la nouvelle plante</p>
             </div>
 
-            <form id="plantForm">
+            <form id="plantForm" novalidate>
                 <div class="form-grid">
 
                     <div class="form-group">
                         <label for="nom">Nom de la plante *</label>
-                        <input type="text" id="nom" name="nom" placeholder="Ex : Monstera deliciosa" required>
+                        <input type="text" id="nom" name="nom" placeholder="Ex : Monstera deliciosa"
+                            aria-describedby="nom-error nom-success" required>
+                        <div class="error-messages" id="nom-error" aria-live="polite">
+                            <p></p>
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="categorie">Catégorie *</label>
-                        <select id="categorie" name="categorie" required>
+                        <select id="categorie" name="categorie" aria-describedby="categorie-error categorie-success"
+                            required>
                             <option value="">Choisir une catégorie</option>
                             <option value="Intérieur">Plante d'intérieur</option>
                             <option value="Aromatique">Aromatique</option>
@@ -71,33 +76,50 @@
                             <option value="Succulente">Succulente</option>
                             <option value="Extérieur">Plante d'extérieur</option>
                         </select>
+                        <div class="error-messages" id="categorie-error" aria-live="polite">
+                            <p></p>
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="exposition">Exposition *</label>
-                        <select id="exposition" name="exposition" required>
+                        <select id="exposition" name="exposition" aria-describedby="exposition-error exposition-success"
+                            required>
                             <option value="">Choisir l'exposition</option>
                             <option value="Soleil">Plein soleil</option>
                             <option value="Mi-ombre">Mi-ombre</option>
                             <option value="Ombre">Ombre</option>
                         </select>
+                        <div class="error-messages" id="exposition-error" aria-live="polite">
+                            <p></p>
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="quantite">Quantité *</label>
                         <input type="number" id="quantite" name="quantite" placeholder="Ex : 25" min="0" step="1"
-                            required>
+                            aria-describedby="quantite-error quantite-success" required>
+                        <div class="error-messages" id="quantite-error" aria-live="polite">
+                            <p></p>
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="prix">Prix unitaire (DH) *</label>
                         <input type="number" id="prix" name="prix" placeholder="Ex : 45.00" min="0" step="0.01"
-                            required>
+                            aria-describedby="prix-error prix-success" required>
+                        <div class="error-messages" id="prix-error" aria-live="polite">
+                            <p></p>
+                        </div>
                     </div>
 
                     <div class="form-group">
                         <label for="image">URL de l'image <span>(Optionnel)</span></label>
-                        <input type="url" id="image" name="image" placeholder="https://exemple.com/image.jpg">
+                        <input type="url" id="image" name="image" placeholder="https://exemple.com/image.jpg"
+                            aria-describedby="image-error image-success">
+                        <div class="error-messages" id="image-error" aria-live="polite">
+                            <p></p>
+                        </div>
                     </div>
 
                 </div>
@@ -119,7 +141,7 @@
                         <h2>Inventaire des plantes</h2>
                         <p>Consultez et gérez vos plantes</p>
                     </div>
-                    <span class="plants-count" aria-live="polite">1 plante</span>
+                    <span id="plantsCount" class="plants-count" aria-live="polite"></span>
                 </div>
 
                 <!-- ===== NEW: search / filter / sort ===== -->
@@ -156,58 +178,11 @@
 
                     <button type="button" class="btn-reset" id="resetFilters">Réinitialiser</button>
                 </form>
-                <!-- ===== /NEW ===== -->
 
                 <div class="plants-grid">
 
-                    <!-- <div class="plant-card">
-                        <div class="plant-image">
-                            <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80"
-                                alt="Menthe Verte">
-                            <span class="plant-category">Aromatique</span>
-                        </div>
-
-                        <div class="plant-content">
-                            <div class="plant-title">
-                                <div>
-                                    <h3>Menthe Verte</h3>
-                                    <p>Mentha spicata</p>
-                                </div>
-                                <span class="stock-status">Disponible</span>
-                            </div>
-
-                            <div class="plant-details">
-                                <div>
-                                    <span>Exposition</span>
-                                    <strong>Mi-ombre</strong>
-                                </div>
-                                <div>
-                                    <span>Arrosage</span>
-                                    <strong>Fréquent</strong>
-                                </div>
-                            </div>
-
-                            <div class="plant-footer">
-                                <div>
-                                    <span>Quantité</span>
-                                    <strong>46 unités</strong>
-                                </div>
-                                <div class="plant-price">
-                                    <span>Prix unitaire</span>
-                                    <strong>15 DH</strong>
-                                </div>
-                            </div>
-
-                            <div class="plant-actions">
-                                <button class="btn-edit">Modifier</button>
-                                <button class="btn-delete">Supprimer</button>
-                            </div>
-                        </div>
-                    </div> -->
-
                 </div>
 
-                <!-- ===== NEW: empty state ===== -->
                 <div class="empty-state" id="emptyState" hidden>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
                         stroke-linejoin="round" aria-hidden="true">
@@ -218,7 +193,6 @@
                     <p id="emptyText"></p>
                     <button type="button" class="btn-reset" id="emptyReset" hidden>Effacer les filtres</button>
                 </div>
-                <!-- ===== /NEW ===== -->
             </article>
         </section>
 
