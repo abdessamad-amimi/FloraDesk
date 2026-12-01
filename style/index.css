@@ -279,7 +279,7 @@ main {
 
 .bar-row {
     display: grid;
-    grid-template-columns: 100px 1fr 44px;
+    grid-template-columns: 130px 1fr 70px;
     align-items: center;
     gap: 16px;
     font-size: 13px;
@@ -450,6 +450,16 @@ main {
     display: flex;
     flex-direction: column;
     gap: 20px;
+}
+
+.stock-alerts{
+    max-height: 300px;
+    overflow: scroll;
+    border-radius: 16px !important;
+}
+
+.overview{
+    min-height: 300px;
 }
 
 /* ---------- tablet / desktop ---------- */

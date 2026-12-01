@@ -15,6 +15,18 @@ const totalCategoryLabel = document.querySelector("#totalCategory");
 
 const stockAlerts = document.querySelector(".stock-alerts");
 
+const pourc1 = document.querySelector("#pourc1");
+const pourc2 = document.querySelector("#pourc2");
+const pourc3 = document.querySelector("#pourc3");
+const pourc4 = document.querySelector("#pourc4");
+const pourc5 = document.querySelector("#pourc5");
+
+const bar1 = document.querySelector("#bar1");
+const bar2 = document.querySelector("#bar2");
+const bar3 = document.querySelector("#bar3");
+const bar4 = document.querySelector("#bar4");
+const bar5 = document.querySelector("#bar5");
+
 let totalPlants = 0;
 
 let valeurStock = 0;
@@ -91,13 +103,29 @@ function ShowCritique(critique) {
     })
 }
 
-CalculerStats();
+function AfficherStats() {
+    CalculerStats();
 
-totalLabel.textContent = totalPlants;
-totalValeurLabel.textContent = valeurStock;
-totalCritiqueLabel.textContent = totalCritique;
+    totalLabel.textContent = totalPlants;
+    totalValeurLabel.textContent = valeurStock;
+    totalCritiqueLabel.textContent = totalCritique;
 
-ShowCritique(stockCritique);
+    ShowCritique(stockCritique);
+
+    pourc1.textContent = `${((aromatique * 100) / plants.length).toFixed(2)} %`;
+    pourc2.textContent = `${((interieur * 100) / plants.length).toFixed(2)} %`;
+    pourc3.textContent = `${((fruitière * 100) / plants.length).toFixed(2)} %`;
+    pourc4.textContent = `${((succelente * 100) / plants.length).toFixed(2)} %`;
+    pourc5.textContent = `${((ornemental * 100) / plants.length).toFixed(2)} %`;
+
+    bar1.style.width = `${(aromatique / plants.length) * 100}%`;
+    bar2.style.width = `${(interieur / plants.length) * 100}%`;
+    bar3.style.width = `${(fruitière / plants.length) * 100}%`;
+    bar4.style.width = `${(succelente / plants.length) * 100}%`;
+    bar5.style.width = `${(ornemental / plants.length) * 100}%`;
+}
+
+AfficherStats();
 
 async function getWeather(city) {
 
