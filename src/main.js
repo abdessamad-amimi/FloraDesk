@@ -1,12 +1,12 @@
-
-
 async function getPlants() {
-    const reponse = await fetch("data/plants.json");
-    return await reponse.json();
+    const reponse = await axios.get("data/plants.json");
+    return await reponse.data;
 }
 
 const data = await getPlants();
 let plants = data.plants;
+
+console.log(plants)
 
 const totalLabel = document.querySelector("#total");
 const totalValeurLabel = document.querySelector("#totalValeur");
@@ -64,25 +64,22 @@ function CalculerStats() {
 
     valeurStock = plants.reduce((acc, val) => acc + val.quantity * val.price, 0);
 
-    stockCritique = [];
+    stockCritique = plants.filter(plant => plant.quantity <= 5);
+
+    totalCritique = stockCritique.length;
 
     plants.forEach(plant => {
-        if (plant.quantity <= 5) stockCritique.push(plant)
-    });
-
-    totalCritique = stockCritique.reduce((acc, val) => acc + val.quantity, 0);
-
-    plants.forEach(plant => {
-        if (plant.category === "Aromatique") aromatique++;
-        if (plant.category === "Plante d'intérieur") interieur++;
-        if (plant.category === "Arbre fruitier") fruitière++;
-        if (plant.category === "Succulente") succelente++;
-        if (plant.category === "Plante ornementale") ornemental++;
+        if (plant.category === "Aromatique") aromatique += plant.quantity;
+        if (plant.category === "Plante d'intérieur") interieur += plant.quantity;
+        if (plant.category === "Arbre fruitier") fruitière += plant.quantity;
+        if (plant.category === "Succulente") succelente += plant.quantity;
+        if (plant.category === "Plante ornementale") ornemental += plant.quantity;
     })
 }
 
 function ShowCritique(critique) {
     stockAlerts.replaceChildren();
+    critique.sort((a, b) => a.quantity - b.quantity)
 
     stockAlerts.innerHTML += `
             <div class="alerts-header">
@@ -107,22 +104,22 @@ function AfficherStats() {
     CalculerStats();
 
     totalLabel.textContent = totalPlants;
-    totalValeurLabel.textContent = valeurStock;
+    totalValeurLabel.textContent = `${valeurStock} DH`;
     totalCritiqueLabel.textContent = totalCritique;
 
     ShowCritique(stockCritique);
 
-    pourc1.textContent = `${((aromatique * 100) / plants.length).toFixed(2)} %`;
-    pourc2.textContent = `${((interieur * 100) / plants.length).toFixed(2)} %`;
-    pourc3.textContent = `${((fruitière * 100) / plants.length).toFixed(2)} %`;
-    pourc4.textContent = `${((succelente * 100) / plants.length).toFixed(2)} %`;
-    pourc5.textContent = `${((ornemental * 100) / plants.length).toFixed(2)} %`;
+    pourc1.textContent = `${((aromatique * 100) / totalPlants).toFixed(2)} %`;
+    pourc2.textContent = `${((interieur * 100) / totalPlants).toFixed(2)} %`;
+    pourc3.textContent = `${((fruitière * 100) / totalPlants).toFixed(2)} %`;
+    pourc4.textContent = `${((succelente * 100) / totalPlants).toFixed(2)} %`;
+    pourc5.textContent = `${((ornemental * 100) / totalPlants).toFixed(2)} %`;
 
-    bar1.style.width = `${(aromatique / plants.length) * 100}%`;
-    bar2.style.width = `${(interieur / plants.length) * 100}%`;
-    bar3.style.width = `${(fruitière / plants.length) * 100}%`;
-    bar4.style.width = `${(succelente / plants.length) * 100}%`;
-    bar5.style.width = `${(ornemental / plants.length) * 100}%`;
+    bar1.style.width = `${(aromatique / totalPlants) * 100}%`;
+    bar2.style.width = `${(interieur / totalPlants) * 100}%`;
+    bar3.style.width = `${(fruitière / totalPlants) * 100}%`;
+    bar4.style.width = `${(succelente / totalPlants) * 100}%`;
+    bar5.style.width = `${(ornemental / totalPlants) * 100}%`;
 }
 
 AfficherStats();

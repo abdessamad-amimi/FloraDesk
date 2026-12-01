@@ -1,12 +1,12 @@
 import { AfficherPlants } from "./ui/cards.js";
 
 async function getPlants() {
-    const reponse = await fetch("data/plants.json");
-    return await reponse.json();
+    const reponse = await axios.get("data/plants.json");
+    return await reponse.data;
 }
 
 const data = await getPlants();
-const plants = data.plants;
+let plants = data.plants;
 
 const plantCard = document.querySelector(".plants-grid");
 
@@ -20,3 +20,7 @@ select.addEventListener('change', (e) => {
 
 const current = location.pathname.split('/').pop() || 'index.html';
 select.value = current;
+
+const plantsCount = document.querySelector(".plants-count");
+
+plantsCount.textContent = `${plants.length} plantes`;
