@@ -59,7 +59,7 @@
                     <div class="form-group">
                         <label for="nom">Nom de la plante *</label>
                         <input type="text" id="nom" name="nom" placeholder="Ex : Monstera deliciosa"
-                            aria-describedby="nom-error nom-success" required>
+                            aria-describedby="nom-error nom-success" maxlength="50" required>
                         <div class="error-messages" id="nom-error" aria-live="polite">
                             <p></p>
                         </div>
@@ -98,7 +98,7 @@
                     <div class="form-group">
                         <label for="quantite">Quantité *</label>
                         <input type="number" id="quantite" name="quantite" placeholder="Ex : 25" min="0" step="1"
-                            aria-describedby="quantite-error quantite-success" required>
+                            aria-describedby="quantite-error quantite-success" required max="50">
                         <div class="error-messages" id="quantite-error" aria-live="polite">
                             <p></p>
                         </div>
@@ -107,7 +107,7 @@
                     <div class="form-group">
                         <label for="prix">Prix unitaire (DH) *</label>
                         <input type="number" id="prix" name="prix" placeholder="Ex : 45.00" min="0" step="0.01"
-                            aria-describedby="prix-error prix-success" required>
+                            aria-describedby="prix-error prix-success" max="50" required>
                         <div class="error-messages" id="prix-error" aria-live="polite">
                             <p></p>
                         </div>
@@ -115,18 +115,14 @@
 
                     <div class="form-group">
                         <label for="image">URL de l'image <span>(Optionnel)</span></label>
-                        <input type="url" id="image" name="image" placeholder="https://exemple.com/image.jpg"
-                            aria-describedby="image-error image-success">
-                        <div class="error-messages" id="image-error" aria-live="polite">
-                            <p></p>
-                        </div>
+                        <input type="url" id="image" name="image" placeholder="https://exemple.com/image.jpg" aria-describedby="image-error image-success">
                     </div>
 
                 </div>
 
                 <div class="form-actions">
                     <button type="reset" class="btn-cancel">Annuler</button>
-                    <button type="submit" class="btn-submit">
+                    <button disabled type="submit" class="btn-submit disabled" id="submit">
                         Ajouter la plante
                     </button>
                 </div>
@@ -184,14 +180,8 @@
                 </div>
 
                 <div class="empty-state" id="emptyState" hidden>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                        stroke-linejoin="round" aria-hidden="true">
-                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z" />
-                        <path d="M2 21c0-3 1.9-5.7 5-7" />
-                    </svg>
-                    <h3 id="emptyTitle"></h3>
-                    <p id="emptyText"></p>
-                    <button type="button" class="btn-reset" id="emptyReset" hidden>Effacer les filtres</button>
+                    <h3 id="emptyTitle">Aucune plante trouvée</h3>
+                    <p id="emptyText">Essayez de modifier votre recherche ou vos filtres.</p>
                 </div>
             </article>
         </section>

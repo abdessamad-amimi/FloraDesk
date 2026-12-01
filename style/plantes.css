@@ -539,6 +539,17 @@ main {
     margin-top: 10px;
 }
 
+.disabled{
+    background-color: gray;
+    border: gray;
+    cursor: default;
+}
+
+.disabled:hover{
+    background-color: gray;
+    border: gray;
+}
+
 @media (min-width: 600px) {
     main {
         padding: 24px;

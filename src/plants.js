@@ -1,18 +1,33 @@
 import { AfficherPlants } from "./ui/cards.js";
+import { validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
+
+let idModifier = null;
+let idSupprimer = null;
 
 const select = document.getElementById('sections');
 select.addEventListener('change', (e) => {
-  window.location.href = e.target.value;
+    window.location.href = e.target.value;
 });
 
 const current = location.pathname.split('/').pop() || 'index.html';
 select.value = current;
 
-const nomError = document.querySelector("#nom-error");
-const categorieError = document.querySelector("#categorie-error");
-const expositionError = document.querySelector("#exposition-error");
-const quantiteError = document.querySelector("#quantite-error");
-const prixError = document.querySelector("#prix-error");
+const nomError = document.querySelector("#nom-error").querySelector("p");
+const categorieError = document.querySelector("#categorie-error").querySelector("p");
+const expositionError = document.querySelector("#exposition-error").querySelector("p");
+const quantiteError = document.querySelector("#quantite-error").querySelector("p");
+const prixError = document.querySelector("#prix-error").querySelector("p");
+
+const nomInput = document.querySelector("#nom");
+const categorieInput = document.querySelector("#categorie");
+const expositionInput = document.querySelector("#exposition");
+const quantiteInput = document.querySelector("#quantite");
+const prixInput = document.querySelector("#prix");
+const image = document.querySelector("#image");
+
+const plantForm = document.querySelector("#plantForm");
+
+const btnSubmit = document.querySelector("#submit");
 
 async function getPlants() {
     const reponse = await fetch("data/plants.json");
@@ -28,7 +43,7 @@ AfficherPlants(plants, plantCard);
 
 const plantsCount = document.querySelector("#plantsCount");
 
-function ReloadCount(){
+function ReloadCount() {
     plantsCount.textContent = `${plants.length} plantes`;
 }
 
@@ -41,3 +56,92 @@ const patterns = {
     positive: /^[0-9]+$/,
     decimal: /^\d+(\.\d{1,2})?$/
 };
+
+let valid = "";
+
+function Checkvalidate() {
+
+    let validity = true;
+
+    valid = validateName(nomInput, patterns.name);
+    if (valid !== "") validity = false;
+
+    valid = validateSelect(categorieInput, "catégorie");
+    if (valid !== "") validity = false;
+
+    valid = validateSelect(expositionInput, "exposition");
+    if (valid !== "") validity = false;
+
+    valid = validatePrice(prixInput, patterns.decimal);
+    if (valid !== "") validity = false;
+
+    valid = validateQuantity(quantiteInput, patterns.positive);
+    if (valid !== "") validity = false;
+
+    if (validity) {
+        btnSubmit.classList.remove("disabled");
+        btnSubmit.disabled = false;
+    }
+
+    else {
+        btnSubmit.classList.add("disabled");
+        btnSubmit.disabled = true;
+    }
+
+}
+
+nomInput.addEventListener("input", () => {
+    valid = validateName(nomInput, patterns.name);
+    if (valid !== "") nomError.textContent = valid;
+    else nomError.textContent = "";
+    Checkvalidate();
+});
+
+categorieInput.addEventListener("change", () => {
+    valid = validateSelect(categorieInput, "catégorie");
+    if (valid !== "") categorieError.textContent = valid;
+    else categorieError.textContent = "";
+    Checkvalidate();
+});
+
+expositionInput.addEventListener("change", () => {
+    valid = validateSelect(expositionInput, "exposition");
+    if (valid !== "") expositionError.textContent = valid;
+    else expositionError.textContent = "";
+    Checkvalidate();
+});
+
+prixInput.addEventListener("input", () => {
+    valid = validatePrice(prixInput, patterns.decimal);
+    if (valid !== "") prixError.textContent = valid;
+    else prixError.textContent = "";
+    Checkvalidate();
+});
+
+quantiteInput.addEventListener("input", () => {
+    valid = validateQuantity(quantiteInput, patterns.positive);
+    if (valid !== "") quantiteError.textContent = valid;
+    else quantiteError.textContent = "";
+    Checkvalidate();
+});
+
+plantForm.addEventListener("submit", (e) => {
+    e.preventDefault()
+    const newPlant = {
+        "id": crypto.randomUUID(),
+        "name": nomInput.value,
+        "scientificName": "Non saisie",
+        "category": categorieInput.value,
+        "exposition": expositionInput.value,
+        "watering": "Non saisie",
+        "quantity": Number(quantiteInput.value),
+        "price": Number(prixInput.value),
+        "image": image.value || "https://ibb.co/TDt8gfdW"
+    }
+
+    plants.unshift(newPlant);
+
+    console.log(newPlant)
+
+    AfficherPlants(plants, plantCard);
+})
