@@ -57,11 +57,11 @@ AfficherPlants(plants, plantCard, emptyState);
 
 const plantsCount = document.querySelector("#plantsCount");
 
-function ReloadCount() {
-    plantsCount.textContent = `${plants.length} plantes`;
+function ReloadCount(data) {
+    plantsCount.textContent = `${data.length} plantes`;
 }
 
-ReloadCount();
+ReloadCount(plants);
 
 const resetFilters = document.querySelector("#resetFilters");
 
@@ -74,21 +74,24 @@ function AppliquerFiltrage(){
     filtredData = Trie(sortSelect.value, filtredData);
     filtredData = Filtre(categoryFilter.value, filtredData);
     filtredData = Recherche(searchInput.value, filtredData);
-    return filtredData
+    return filtredData;
 }
 
 sortSelect.addEventListener("change" , () => {
     const filtredData = AppliquerFiltrage();
     AfficherPlants(filtredData, plantCard, emptyState);
+    ReloadCount(filtredData);
 });
 
 categoryFilter.addEventListener("click" , () => {
     const filtredData = AppliquerFiltrage();
     AfficherPlants(filtredData, plantCard, emptyState);
+    ReloadCount(filtredData);
 });
 searchInput.addEventListener("input" , () => {
     const filtredData = AppliquerFiltrage();
     AfficherPlants(filtredData, plantCard, emptyState);
+    ReloadCount(filtredData);
 });
 
 resetFilters.addEventListener("click" , () => {
@@ -96,6 +99,7 @@ resetFilters.addEventListener("click" , () => {
     categoryFilter.value = "tous";
     searchInput.value = "";
     AfficherPlants(plants, plantCard, emptyState);
+    ReloadCount(plants);
 })
 
 const patterns = {
