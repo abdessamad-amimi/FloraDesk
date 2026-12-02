@@ -76,6 +76,7 @@ const categoryFilter = document.querySelector("#categoryFilter");
 const searchInput = document.querySelector("#searchInput");
 
 function AppliquerFiltrage(){
+    plants = JSON.parse(localStorage.getItem("plants"));
     let filtredData = [...plants]
     filtredData = Trie(sortSelect.value, filtredData);
     filtredData = Filtre(categoryFilter.value, filtredData);
@@ -242,7 +243,11 @@ function AjouterPlantes() {
         "image": "https://raw.githubusercontent.com/abdessamad-amimi/FloraDesk/feature/add-plants/assets/images/no_image.png"
     }
 
+    plants = JSON.parse(localStorage.getItem("plants"));
+
     AddPlant(plants, newPlant);
+
+    localStorage.setItem("plants", JSON.stringify(plants));
 
     ShowMessage("✔ Plante ajoutée avec succée", "toast-success");
 }
@@ -260,6 +265,7 @@ function ModifierPlantes() {
         "price": Number(prixInput.value),
         "image": image.value
     }
+    plants = JSON.parse(localStorage.getItem("plants"));
     EditPlant(plants, newPlant, idModifier);
     ShowMessage("✔ Plante modifiée avec succée", "toast-edit");
     idModifier = null;
@@ -277,7 +283,9 @@ plantForm.addEventListener("submit", (e) => {
 
     Checkvalidate();
 
-    AfficherPlants(plants, plantCard, emptyState);
+    const filtredData = AppliquerFiltrage();
+
+    AfficherPlants(filtredData, plantCard, emptyState);
 });
 
 btnCancel.addEventListener("click", (e) => {
