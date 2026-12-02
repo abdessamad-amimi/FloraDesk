@@ -178,6 +178,7 @@ plantCard.addEventListener("click", (event) => {
         idSupprimer = null;
         AfficherPlants(plants, plantCard, emptyState);
         ReloadCount();
+        ShowMessage("✔ Plante supprimée avec succée", "toast-error");
     });
     
 });
