@@ -1,5 +1,5 @@
 import { AfficherPlants } from "./ui/cards.js";
-import { AddPlant, EditPlant, FillInputs, ResetInputs } from "./ui/form.js";
+import { AddPlant, DeletePlant, EditPlant, FillInputs, ResetInputs } from "./ui/form.js";
 import { validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
 
 let idModifier = null;
@@ -171,6 +171,14 @@ plantCard.addEventListener("click", (event) => {
         return ;
     }
     ShowDialogue();
+
+    confirmDelete.addEventListener("click" , () => {
+        dialogue.close();
+        DeletePlant(plants, idSupprimer);
+        idSupprimer = null;
+        AfficherPlants(plants, plantCard, emptyState);
+        ReloadCount();
+    });
     
 });
 
