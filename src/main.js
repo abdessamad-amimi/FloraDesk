@@ -1,12 +1,16 @@
 async function getPlants() {
-    const reponse = await axios.get("data/plants.json");
-    return await reponse.data;
+    if (!localStorage.getItem("plants")) {
+        const reponse = await fetch("data/plants.json");
+        const data = await reponse.json();
+        const plants = data.plants;
+
+        localStorage.setItem("plants", JSON.stringify(plants));
+    }
+
+    return JSON.parse(localStorage.getItem("plants"));
 }
 
-const data = await getPlants();
-let plants = data.plants;
-
-console.log(plants);
+let plants = await getPlants();
 
 const totalLabel = document.querySelector("#total");
 const totalValeurLabel = document.querySelector("#totalValeur");
@@ -59,6 +63,8 @@ function InitializeAll() {
 
 function CalculerStats() {
     InitializeAll();
+
+    plants = JSON.parse(localStorage.getItem("plants"));
 
     totalPlants = plants.reduce((acc, val) => acc + val.quantity, 0);
 
