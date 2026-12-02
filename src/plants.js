@@ -1,4 +1,5 @@
 import { AfficherPlants } from "./ui/cards.js";
+import { Filtre, Recherche, Trie } from "./ui/filters.js";
 import { AddPlant, DeletePlant, EditPlant, FillInputs, ResetInputs } from "./ui/form.js";
 import { validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
 
@@ -48,7 +49,7 @@ async function getPlants() {
 }
 
 const data = await getPlants();
-const plants = data.plants;
+let plants = data.plants;
 
 const plantCard = document.querySelector(".plants-grid");
 
@@ -61,6 +62,23 @@ function ReloadCount() {
 }
 
 ReloadCount();
+
+const sortSelect = document.querySelector("#sortSelect");
+
+sortSelect.addEventListener("change" , () => {
+    AfficherPlants(Trie(sortSelect.value, plants), plantCard, emptyState);
+});
+
+const categoryFilter = document.querySelector("#categoryFilter");
+
+categoryFilter.addEventListener("click" , () => {
+    AfficherPlants(Filtre(categoryFilter.value, plants), plantCard, emptyState);
+})
+
+const searchInput = document.querySelector("#searchInput");
+searchInput.addEventListener("input" , () => {
+    AfficherPlants(Recherche(searchInput.value, plants), plantCard, emptyState);
+});
 
 const patterns = {
     name: /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/,

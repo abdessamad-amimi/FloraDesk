@@ -354,8 +354,7 @@ main {
 .plant-title p {
     color: #89948c;
     font-size: 13px;
-    font-style: italic;
-    word-break: break-word;
+    font-weight: bold;
 }
 
 .stock-status {
