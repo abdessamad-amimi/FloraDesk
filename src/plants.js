@@ -44,12 +44,18 @@ const toastContainer = document.querySelector("#toast-container");
 const emptyState = document.querySelector("#emptyState");
 
 async function getPlants() {
-    const reponse = await fetch("data/plants.json");
-    return await reponse.json();
+    if(!localStorage.getItem("plants")){
+        const reponse = await fetch("data/plants.json");
+        const data = await reponse.json();
+        const plants = data.plants;
+
+        localStorage.setItem("plants", JSON.stringify(plants));
+    }
+    
+    return JSON.parse(localStorage.getItem("plants"));
 }
 
-const data = await getPlants();
-let plants = data.plants;
+let plants = await getPlants();
 
 const plantCard = document.querySelector(".plants-grid");
 
