@@ -1,4 +1,5 @@
 import { AfficherPlants } from "./ui/cards.js";
+import { AddPlant, FillInputs, ResetInputs } from "./ui/form.js";
 import { validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
 
 let idModifier = null;
@@ -28,6 +29,10 @@ const image = document.querySelector("#image");
 const plantForm = document.querySelector("#plantForm");
 
 const btnSubmit = document.querySelector("#submit");
+const btnCancel = document.querySelector("#cancel");
+
+const toastText = document.querySelector(".toast");
+const toastContainer = document.querySelector("#toast-container")
 
 async function getPlants() {
     const reponse = await fetch("data/plants.json");
@@ -136,12 +141,48 @@ plantForm.addEventListener("submit", (e) => {
         "watering": "Non saisie",
         "quantity": Number(quantiteInput.value),
         "price": Number(prixInput.value),
-        "image": image.value || "https://ibb.co/TDt8gfdW"
+        "image": "https://raw.githubusercontent.com/abdessamad-amimi/FloraDesk/feature/add-plants/assets/images/no_image.png"
     }
 
-    plants.unshift(newPlant);
+    AddPlant(plants, newPlant);
 
-    console.log(newPlant)
+    ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
+
+    ShowMessage("✔ Plante ajoutée avec succée", "toast-success");
 
     AfficherPlants(plants, plantCard);
-})
+});
+
+plantCard.addEventListener("click", (event) => {
+    const buttonEdit = event.target.closest("[data-edit]");
+    if (!buttonEdit) return;
+    idModifier = buttonEdit.dataset.edit;
+    const plant = plants.find(p => idModifier === p.id);
+    FillInputs(
+        [nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput],
+        [plant.name, plant.price, plant.quantity, plant.category, plant.image, plant.exposition]
+    )
+    Checkvalidate();
+
+    btnSubmit.textContent = "Modifier la plante";
+});
+
+btnCancel.addEventListener("click", (e) => {
+    e.preventDefault();
+    ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
+    btnSubmit.textContent = "Ajouter la plante";
+    idModifier = null;
+});
+
+function ShowMessage(content, style) {
+
+    toastContainer.hidden = false;
+    toastText.textContent = content;
+    toastText.classList.add(style);
+
+    setTimeout(() => {
+        toastText.textContent = "";
+        toastText.classList.remove(style);
+        toastContainer.hidden = true
+    }, 2000);
+}

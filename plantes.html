@@ -47,6 +47,10 @@
 
     <main>
 
+        <div id="toast-container" aria-live="polite" hidden>
+            <div class="toast"></div>
+        </div>
+
         <div class="form-card">
             <div class="form-header">
                 <h2>Ajouter une plante</h2>
@@ -115,13 +119,14 @@
 
                     <div class="form-group">
                         <label for="image">URL de l'image <span>(Optionnel)</span></label>
-                        <input type="url" id="image" name="image" placeholder="https://exemple.com/image.jpg" aria-describedby="image-error image-success">
+                        <input type="url" id="image" name="image" placeholder="https://exemple.com/image.jpg"
+                            aria-describedby="image-error image-success">
                     </div>
 
                 </div>
 
                 <div class="form-actions">
-                    <button type="reset" class="btn-cancel">Annuler</button>
+                    <button type="reset" id="cancel" class="btn-cancel">Annuler</button>
                     <button disabled type="submit" class="btn-submit disabled" id="submit">
                         Ajouter la plante
                     </button>

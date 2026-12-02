@@ -114,12 +114,12 @@ export function AfficherPlants(data, container) {
         const editButton = document.createElement("button");
         editButton.classList.add("btn-edit");
         editButton.textContent = "Modifier";
-        editButton.dataset.id = d.id;
+        editButton.dataset.edit = d.id;
 
         const deleteButton = document.createElement("button");
         deleteButton.classList.add("btn-delete");
         deleteButton.textContent = "Supprimer";
-        deleteButton.dataset.id = d.id;
+        deleteButton.dataset.delete = d.id;
 
         plantActions.append(editButton, deleteButton);
 
