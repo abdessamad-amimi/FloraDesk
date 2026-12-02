@@ -1,5 +1,5 @@
 import { AfficherPlants } from "./ui/cards.js";
-import { AddPlant, FillInputs, ResetInputs } from "./ui/form.js";
+import { AddPlant, EditPlant, FillInputs, ResetInputs } from "./ui/form.js";
 import { validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
 
 let idModifier = null;
@@ -20,13 +20,27 @@ const quantiteInput = document.querySelector("#quantite");
 const prixInput = document.querySelector("#prix");
 const image = document.querySelector("#image");
 
+function DisabledInputs() {
+    nomInput.disabled = true;
+    expositionInput.disabled = true;
+    image.disabled = true;
+}
+
+function RemoveDisabled() {
+    nomInput.disabled = false;
+    expositionInput.disabled = false;
+    image.disabled = false;
+}
+
 const plantForm = document.querySelector("#plantForm");
 
 const btnSubmit = document.querySelector("#submit");
 const btnCancel = document.querySelector("#cancel");
 
 const toastText = document.querySelector(".toast");
-const toastContainer = document.querySelector("#toast-container")
+const toastContainer = document.querySelector("#toast-container");
+
+const emptyState = document.querySelector("#emptyState");
 
 async function getPlants() {
     const reponse = await fetch("data/plants.json");
@@ -38,7 +52,7 @@ const plants = data.plants;
 
 const plantCard = document.querySelector(".plants-grid");
 
-AfficherPlants(plants, plantCard);
+AfficherPlants(plants, plantCard, emptyState);
 
 const plantsCount = document.querySelector("#plantsCount");
 
@@ -124,8 +138,22 @@ quantiteInput.addEventListener("input", () => {
     Checkvalidate();
 });
 
-plantForm.addEventListener("submit", (e) => {
-    e.preventDefault()
+plantCard.addEventListener("click", (event) => {
+    const buttonEdit = event.target.closest("[data-edit]");
+    if (!buttonEdit) return;
+    idModifier = buttonEdit.dataset.edit;
+    DisabledInputs();
+    const plant = plants.find(p => idModifier === p.id);
+    FillInputs(
+        [nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput],
+        [plant.name, plant.price, plant.quantity, plant.category, plant.image, plant.exposition]
+    )
+    Checkvalidate();
+
+    btnSubmit.textContent = "Modifier la plante";
+});
+
+function AjouterPlantes(){
     const newPlant = {
         "id": crypto.randomUUID(),
         "name": nomInput.value,
@@ -140,25 +168,40 @@ plantForm.addEventListener("submit", (e) => {
 
     AddPlant(plants, newPlant);
 
+    ShowMessage("✔ Plante ajoutée avec succée", "toast-success");
+}
+
+function ModifierPlantes(){
+    const oldPlant = plants.find(p => p.id === idModifier);
+    const newPlant = {
+        "id": crypto.randomUUID(),
+        "name": nomInput.value,
+        "scientificName": oldPlant.scientificName,
+        "category": categorieInput.value,
+        "exposition": expositionInput.value,
+        "watering": oldPlant.watering,
+        "quantity": Number(quantiteInput.value),
+        "price": Number(prixInput.value),
+        "image": image.value
+    }
+    EditPlant(plants, newPlant, idModifier);
+    ShowMessage("✔ Plante modifiée avec succée", "toast-edit");
+    idModifier = null;
+    btnSubmit.textContent = "Ajouter la plante";
+    RemoveDisabled();
+}
+
+plantForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    
+    if(!idModifier) AjouterPlantes();
+    else ModifierPlantes();
+
     ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
 
-    ShowMessage("✔ Plante ajoutée avec succée", "toast-success");
-
-    AfficherPlants(plants, plantCard);
-});
-
-plantCard.addEventListener("click", (event) => {
-    const buttonEdit = event.target.closest("[data-edit]");
-    if (!buttonEdit) return;
-    idModifier = buttonEdit.dataset.edit;
-    const plant = plants.find(p => idModifier === p.id);
-    FillInputs(
-        [nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput],
-        [plant.name, plant.price, plant.quantity, plant.category, plant.image, plant.exposition]
-    )
     Checkvalidate();
 
-    btnSubmit.textContent = "Modifier la plante";
+    AfficherPlants(plants, plantCard, emptyState);
 });
 
 btnCancel.addEventListener("click", (e) => {
@@ -184,12 +227,8 @@ function ShowMessage(content, style) {
 const select = document.getElementById('sections');
 
 select.addEventListener('change', (e) => {
-  window.location.href = e.target.value;
+    window.location.href = e.target.value;
 });
 
 const current = location.pathname.split('/').pop() || 'index.html';
 select.value = current;
-
-// const plantsCount = document.querySelector(".plants-count");
-
-// plantsCount.textContent = `${plants.length} plantes`;

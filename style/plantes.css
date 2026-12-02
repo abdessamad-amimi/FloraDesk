@@ -707,7 +707,6 @@ main {
     background: #fff;
     border: 1px solid #e3e8e0;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
  
 .toast.show {
@@ -716,6 +715,11 @@ main {
 
 .toast-success {
     color: var(--main-color);
+    font-weight: bold;
+}
+
+.toast-edit{
+    color: rgb(33, 33, 232);
     font-weight: bold;
 }
 

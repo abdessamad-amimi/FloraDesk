@@ -6,7 +6,7 @@ async function getPlants() {
 const data = await getPlants();
 let plants = data.plants;
 
-console.log(plants)
+console.log(plants);
 
 const totalLabel = document.querySelector("#total");
 const totalValeurLabel = document.querySelector("#totalValeur");
