@@ -63,22 +63,40 @@ function ReloadCount() {
 
 ReloadCount();
 
+const resetFilters = document.querySelector("#resetFilters");
+
 const sortSelect = document.querySelector("#sortSelect");
+const categoryFilter = document.querySelector("#categoryFilter");
+const searchInput = document.querySelector("#searchInput");
+
+function AppliquerFiltrage(){
+    let filtredData = [...plants]
+    filtredData = Trie(sortSelect.value, filtredData);
+    filtredData = Filtre(categoryFilter.value, filtredData);
+    filtredData = Recherche(searchInput.value, filtredData);
+    return filtredData
+}
 
 sortSelect.addEventListener("change" , () => {
-    AfficherPlants(Trie(sortSelect.value, plants), plantCard, emptyState);
+    const filtredData = AppliquerFiltrage();
+    AfficherPlants(filtredData, plantCard, emptyState);
 });
-
-const categoryFilter = document.querySelector("#categoryFilter");
 
 categoryFilter.addEventListener("click" , () => {
-    AfficherPlants(Filtre(categoryFilter.value, plants), plantCard, emptyState);
-})
-
-const searchInput = document.querySelector("#searchInput");
-searchInput.addEventListener("input" , () => {
-    AfficherPlants(Recherche(searchInput.value, plants), plantCard, emptyState);
+    const filtredData = AppliquerFiltrage();
+    AfficherPlants(filtredData, plantCard, emptyState);
 });
+searchInput.addEventListener("input" , () => {
+    const filtredData = AppliquerFiltrage();
+    AfficherPlants(filtredData, plantCard, emptyState);
+});
+
+resetFilters.addEventListener("click" , () => {
+    sortSelect.value = "default";
+    categoryFilter.value = "tous";
+    searchInput.value = "";
+    AfficherPlants(plants, plantCard, emptyState);
+})
 
 const patterns = {
     name: /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/,

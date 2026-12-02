@@ -25,9 +25,7 @@ img {
     max-width: 100%;
 }
 
-button,
-input,
-select {
+button, input, select {
     font-family: inherit;
 }
 

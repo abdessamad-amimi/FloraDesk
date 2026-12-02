@@ -1,5 +1,5 @@
 export function Trie(ordre, data) {
-    const orderedData = data;
+    const orderedData = [...data];
 
     if (ordre === "default")
         return data;
