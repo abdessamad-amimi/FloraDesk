@@ -289,8 +289,6 @@ main {
     background: white;
     border: 1px solid var(--border-color);
     border-radius: 16px;
-}
-
     border-radius: 18px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     transition: transform 0.2s, box-shadow 0.2s;
@@ -478,7 +476,7 @@ main {
 
 .success-message p {
     color: #2e7d4f;
-
+}
 @media (min-width: 600px) {
 
     main {

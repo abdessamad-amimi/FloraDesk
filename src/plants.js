@@ -5,13 +5,7 @@ import { validateName, validatePrice, validateQuantity, validateSelect } from ".
 let idModifier = null;
 let idSupprimer = null;
 
-const select = document.getElementById('sections');
-select.addEventListener('change', (e) => {
-    window.location.href = e.target.value;
-});
 
-const current = location.pathname.split('/').pop() || 'index.html';
-select.value = current;
 
 const nomError = document.querySelector("#nom-error").querySelector("p");
 const categorieError = document.querySelector("#categorie-error").querySelector("p");
@@ -41,14 +35,6 @@ async function getPlants() {
 
 const data = await getPlants();
 const plants = data.plants;
-
-async function getPlants() {
-    const reponse = await axios.get("data/plants.json");
-    return await reponse.data;
-}
-
-const data = await getPlants();
-let plants = data.plants;
 
 const plantCard = document.querySelector(".plants-grid");
 
@@ -203,6 +189,6 @@ select.addEventListener('change', (e) => {
 const current = location.pathname.split('/').pop() || 'index.html';
 select.value = current;
 
-const plantsCount = document.querySelector(".plants-count");
+// const plantsCount = document.querySelector(".plants-count");
 
-plantsCount.textContent = `${plants.length} plantes`;
+// plantsCount.textContent = `${plants.length} plantes`;
