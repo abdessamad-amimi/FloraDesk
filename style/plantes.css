@@ -31,6 +31,11 @@ select {
     font-family: inherit;
 }
 
+button:focus-visible {
+    outline: 2px solid var(--main-color);
+    outline-offset: 2px;
+}
+
 header {
     position: sticky;
     top: 0;
@@ -75,6 +80,8 @@ header {
     overflow: hidden;
 }
 
+
+
 .mobile-nav select {
     height: 40px;
     padding: 0 10px;
@@ -83,6 +90,8 @@ header {
     border: 1px solid var(--border-color);
     border-radius: 8px;
 }
+
+
 
 .main-nav {
     display: none;
@@ -112,6 +121,7 @@ header {
     color: var(--main-color);
     font-weight: bold;
 }
+
 
 main {
     width: 100%;
@@ -147,6 +157,7 @@ main {
     font-size: 14px;
 }
 
+
 .form-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -158,6 +169,7 @@ main {
     flex-direction: column;
     gap: 8px;
 }
+
 
 .form-group.full {
     grid-column: 1 / -1;
@@ -179,6 +191,8 @@ main {
     padding: 12px;
     background: white;
     font-size: 16px;
+    color: #34483b;
+    font-size: 16px; 
     border: 1px solid #dce4dc;
     border-radius: 8px;
 }
@@ -188,6 +202,7 @@ main {
     border-color: var(--main-color);
     outline: none;
 }
+
 
 .form-actions {
     display: flex;
@@ -258,11 +273,14 @@ main {
     font-size: 14px;
 }
 
+
 .plants-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 20px;
 }
+
+
 
 .plant-card {
     display: flex;
@@ -272,6 +290,21 @@ main {
     border: 1px solid var(--border-color);
     border-radius: 16px;
 }
+
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+@media (hover: hover) {
+    .plant-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.09);
+    }
+}
+
+
 
 .plant-image {
     position: relative;
@@ -296,6 +329,8 @@ main {
     font-size: 12px;
     font-weight: bold;
 }
+
+
 
 .plant-content {
     display: flex;
@@ -344,6 +379,7 @@ main {
     color: #c64b3e;
 }
 
+
 .plant-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -371,6 +407,8 @@ main {
     word-break: break-word;
 }
 
+
+
 .plant-footer {
     display: flex;
     justify-content: space-between;
@@ -386,6 +424,8 @@ main {
     color: var(--main-color);
     font-size: 17px;
 }
+
+
 
 .plant-actions {
     display: flex;
@@ -438,6 +478,94 @@ main {
 
 .success-message p {
     color: #2e7d4f;
+
+@media (min-width: 600px) {
+
+    main {
+        padding: 24px;
+    }
+
+    .form-card {
+        padding: 28px;
+    }
+
+    .form-header h2,
+    .plants-header h2 {
+        font-size: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .form-group input,
+    .form-group select {
+        font-size: 14px;
+    }
+
+    .form-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+    .form-actions button {
+        width: auto;
+    }
+}
+
+
+@media (min-width: 768px) {
+
+    .mobile-nav {
+        display: none;
+    }
+
+    .main-nav {
+        display: block;
+    }
+
+    .site-header {
+        padding: 14px 32px;
+    }
+
+    .brand-name {
+        font-size: 18px;
+    }
+
+    .brand-sub {
+        font-size: 10px;
+    }
+}
+
+
+@media (min-width: 1024px) {
+
+    .site-header {
+        padding: 16px max(48px, calc((100% - var(--container)) / 2));
+    }
+
+    .main-nav ul {
+        gap: 8px;
+    }
+
+    .main-nav a {
+        padding: 0 20px;
+        font-size: 15px;
+    }
+
+    main {
+        padding: 32px 24px;
+        gap: 32px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
 }
 
 [hidden] {
@@ -498,6 +626,8 @@ main {
     background: #f5f8f4;
 }
 
+
+
 .plant-image-placeholder {
     display: flex;
     align-items: center;
@@ -506,6 +636,18 @@ main {
     height: 100%;
     color: #8aa88f;
 }
+
+.stock-status.low {
+    background: #fdf3df;
+    color: #9a6a12;
+}
+
+.stock-status.out {
+    background: #fff0ed;
+    color: #c64b3e;
+}
+
+
 
 .empty-state {
     display: flex;
