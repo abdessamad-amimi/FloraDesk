@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- css -->
+    <link rel="stylesheet" href="style/index.css">
+
+    <!-- js -->
+    <script src="src/main.js" type="module"></script>
+
+    <!-- font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="#accueil" class="brand">
+            <h1>
+                <span class="brand-name">FLORADESK</span>
+                <span class="brand-sub">GESTION DE PÉPINIÈRE</span>
+            </h1>
+        </a>
+
+        <nav class="mobile-nav" aria-label="Navigation principale (mobile)">
+            <label for="sections" class="sr-only">Aller à la section</label>
+            <select name="sections" id="sections">
+                <option value="index.html">Dashboard</option>
+                <option value="plantes.html">Plantes</option>
+            </select>
+        </nav>
+
+        <nav class="main-nav" aria-label="Navigation principale">
+            <ul>
+                <li><a href="index.html" aria-current="page">Dashboard</a></li>
+                <li><a href="plantes.html">Plantes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="current-weather">
+            <form class="search-form">
+                <label for="city-input" class="sr-only">City name</label>
+                <input type="text" id="city-input" placeholder="Enter a city name...">
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="location-header">
+                <h2>Youssoufia, Morocco</h2>
+            </div>
+
+            <div class="weather-main">
+                <div class="weather-icon">🌤️</div>
+
+                <div class="temperature-info">
+                    <h3>24°C</h3>
+                    <p>Partly cloudy</p>
+                </div>
+            </div>
+
+            <!-- Weather details -->
+            <div class="weather-details">
+
+                <div class="weather-detail">
+                    <div class="detail-label">
+                        <span>💧</span>
+                        <h3>Humidity</h3>
+                    </div>
+                    <strong>45%</strong>
+                </div>
+
+                <div class="weather-detail">
+                    <div class="detail-label">
+                        <span>🌬️</span>
+                        <h3>Wind speed</h3>
+                    </div>
+                    <strong>12 km/h</strong>
+                </div>
+
+                <div class="weather-detail">
+                    <div class="detail-label">
+                        <span>🌧️</span>
+                        <h3>Precipitation</h3>
+                    </div>
+                    <strong>0 mm</strong>
+                </div>
+
+                <div class="weather-detail">
+                    <div class="detail-label">
+                        <span>🌡️</span>
+                        <h3>Feels like</h3>
+                    </div>
+                    <strong>25°C</strong>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="top">
+                <h2>Vue d'ensemble</h2>
+                <p>Votre pépinière en un coup d'œil</p>
+            </div>
+
+            <div class="statistiques">
+                <article>
+                    <p>TOTAL DES PLANTES</p>
+                    <h4 id="total">1200</h4>
+                    <span style="color: #296145;">Unités en stock</span>
+                </article>
+
+                <article>
+                    <p>VALEUR DU STOCK</p>
+                    <h4 id="totalValeur">1200</h4>
+                    <span style="color: #BF6E1F;">Toutes catégories confondues</span>
+                </article>
+
+                <article>
+                    <p>STOCK CRITIQUE</p>
+                    <h4 id="totalCritique">1200</h4>
+                    <span style="color: #B8453B;">À surveiller</span>
+                </article>
+
+                <article>
+                    <p>CATÉGORIES</p>
+                    <h4 id="totalCategory">5</h4>
+                    <span style="color: #296145;">Bonne couverture des catégories</span>
+                </article>
+            </div>
+
+
+            <div class="stock-stats">
+                <div class="stock-alerts">
+
+                </div>
+
+                <section class="card overview" aria-labelledby="overview-title">
+                    <h2 id="overview-title">Aperçu de l'inventaire</h2>
+                    <p class="card-sub">Répartition du stock par catégorie</p>
+
+                    <ul class="bars">
+                        <li class="bar-row">
+                            <span class="bar-label">Aromatique</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" id="bar1" style="--c:#296145;"></div>
+                            </div>
+                            <span class="bar-value" id="pourc1">78%</span>
+                        </li>
+                        <li class="bar-row">
+                            <span class="bar-label">Plante d'intérieur</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" id="bar2" style="--c:#44875f;"></div>
+                            </div>
+                            <span class="bar-value" id="pourc2">58%</span>
+                        </li>
+                        <li class="bar-row">
+                            <span class="bar-label">Arbre fruitier</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" id="bar3" style="--c:#adc796;"></div>
+                            </div>
+                            <span class="bar-value" id="pourc3">42%</span>
+                        </li>
+                        <li class="bar-row">
+                            <span class="bar-label">Succulente</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" id="bar4" style="--c:#d4b97a;"></div>
+                            </div>
+                            <span class="bar-value" id="pourc4">29%</span>
+                        </li>
+                        <li class="bar-row">
+                            <span class="bar-label">Plante ornementale</span>
+                            <div class="bar-track">
+                                <div class="bar-fill" id="bar5" style="--c:#d69c84;"></div>
+                            </div>
+                            <span class="bar-value" id="pourc5">19%</span>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+        </section>
+    </main>
+</body>
+
+</html>

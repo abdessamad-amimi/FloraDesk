@@ -1,0 +1,208 @@
+import { AfficherPlants } from "./ui/cards.js";
+import { AddPlant, FillInputs, ResetInputs } from "./ui/form.js";
+import { validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
+
+let idModifier = null;
+let idSupprimer = null;
+
+const select = document.getElementById('sections');
+select.addEventListener('change', (e) => {
+    window.location.href = e.target.value;
+});
+
+const current = location.pathname.split('/').pop() || 'index.html';
+select.value = current;
+
+const nomError = document.querySelector("#nom-error").querySelector("p");
+const categorieError = document.querySelector("#categorie-error").querySelector("p");
+const expositionError = document.querySelector("#exposition-error").querySelector("p");
+const quantiteError = document.querySelector("#quantite-error").querySelector("p");
+const prixError = document.querySelector("#prix-error").querySelector("p");
+
+const nomInput = document.querySelector("#nom");
+const categorieInput = document.querySelector("#categorie");
+const expositionInput = document.querySelector("#exposition");
+const quantiteInput = document.querySelector("#quantite");
+const prixInput = document.querySelector("#prix");
+const image = document.querySelector("#image");
+
+const plantForm = document.querySelector("#plantForm");
+
+const btnSubmit = document.querySelector("#submit");
+const btnCancel = document.querySelector("#cancel");
+
+const toastText = document.querySelector(".toast");
+const toastContainer = document.querySelector("#toast-container")
+
+async function getPlants() {
+    const reponse = await fetch("data/plants.json");
+    return await reponse.json();
+}
+
+const data = await getPlants();
+const plants = data.plants;
+
+async function getPlants() {
+    const reponse = await axios.get("data/plants.json");
+    return await reponse.data;
+}
+
+const data = await getPlants();
+let plants = data.plants;
+
+const plantCard = document.querySelector(".plants-grid");
+
+AfficherPlants(plants, plantCard);
+
+const plantsCount = document.querySelector("#plantsCount");
+
+function ReloadCount() {
+    plantsCount.textContent = `${plants.length} plantes`;
+}
+
+ReloadCount();
+
+const patterns = {
+    name: /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/,
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+    phone: /^\+?[0-9]{8,15}$/,
+    positive: /^[0-9]+$/,
+    decimal: /^\d+(\.\d{1,2})?$/
+};
+
+let valid = "";
+
+function Checkvalidate() {
+
+    let validity = true;
+
+    valid = validateName(nomInput, patterns.name);
+    if (valid !== "") validity = false;
+
+    valid = validateSelect(categorieInput, "catégorie");
+    if (valid !== "") validity = false;
+
+    valid = validateSelect(expositionInput, "exposition");
+    if (valid !== "") validity = false;
+
+    valid = validatePrice(prixInput, patterns.decimal);
+    if (valid !== "") validity = false;
+
+    valid = validateQuantity(quantiteInput, patterns.positive);
+    if (valid !== "") validity = false;
+
+    if (validity) {
+        btnSubmit.classList.remove("disabled");
+        btnSubmit.disabled = false;
+    }
+
+    else {
+        btnSubmit.classList.add("disabled");
+        btnSubmit.disabled = true;
+    }
+
+}
+
+nomInput.addEventListener("input", () => {
+    valid = validateName(nomInput, patterns.name);
+    if (valid !== "") nomError.textContent = valid;
+    else nomError.textContent = "";
+    Checkvalidate();
+});
+
+categorieInput.addEventListener("change", () => {
+    valid = validateSelect(categorieInput, "catégorie");
+    if (valid !== "") categorieError.textContent = valid;
+    else categorieError.textContent = "";
+    Checkvalidate();
+});
+
+expositionInput.addEventListener("change", () => {
+    valid = validateSelect(expositionInput, "exposition");
+    if (valid !== "") expositionError.textContent = valid;
+    else expositionError.textContent = "";
+    Checkvalidate();
+});
+
+prixInput.addEventListener("input", () => {
+    valid = validatePrice(prixInput, patterns.decimal);
+    if (valid !== "") prixError.textContent = valid;
+    else prixError.textContent = "";
+    Checkvalidate();
+});
+
+quantiteInput.addEventListener("input", () => {
+    valid = validateQuantity(quantiteInput, patterns.positive);
+    if (valid !== "") quantiteError.textContent = valid;
+    else quantiteError.textContent = "";
+    Checkvalidate();
+});
+
+plantForm.addEventListener("submit", (e) => {
+    e.preventDefault()
+    const newPlant = {
+        "id": crypto.randomUUID(),
+        "name": nomInput.value,
+        "scientificName": "Non saisie",
+        "category": categorieInput.value,
+        "exposition": expositionInput.value,
+        "watering": "Non saisie",
+        "quantity": Number(quantiteInput.value),
+        "price": Number(prixInput.value),
+        "image": "https://raw.githubusercontent.com/abdessamad-amimi/FloraDesk/feature/add-plants/assets/images/no_image.png"
+    }
+
+    AddPlant(plants, newPlant);
+
+    ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
+
+    ShowMessage("✔ Plante ajoutée avec succée", "toast-success");
+
+    AfficherPlants(plants, plantCard);
+});
+
+plantCard.addEventListener("click", (event) => {
+    const buttonEdit = event.target.closest("[data-edit]");
+    if (!buttonEdit) return;
+    idModifier = buttonEdit.dataset.edit;
+    const plant = plants.find(p => idModifier === p.id);
+    FillInputs(
+        [nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput],
+        [plant.name, plant.price, plant.quantity, plant.category, plant.image, plant.exposition]
+    )
+    Checkvalidate();
+
+    btnSubmit.textContent = "Modifier la plante";
+});
+
+btnCancel.addEventListener("click", (e) => {
+    e.preventDefault();
+    ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
+    btnSubmit.textContent = "Ajouter la plante";
+    idModifier = null;
+});
+
+function ShowMessage(content, style) {
+
+    toastContainer.hidden = false;
+    toastText.textContent = content;
+    toastText.classList.add(style);
+
+    setTimeout(() => {
+        toastText.textContent = "";
+        toastText.classList.remove(style);
+        toastContainer.hidden = true
+    }, 2000);
+}
+const select = document.getElementById('sections');
+
+select.addEventListener('change', (e) => {
+  window.location.href = e.target.value;
+});
+
+const current = location.pathname.split('/').pop() || 'index.html';
+select.value = current;
+
+const plantsCount = document.querySelector(".plants-count");
+
+plantsCount.textContent = `${plants.length} plantes`;
