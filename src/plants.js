@@ -142,6 +142,10 @@ plantCard.addEventListener("click", (event) => {
     const buttonEdit = event.target.closest("[data-edit]");
     if (!buttonEdit) return;
     idModifier = buttonEdit.dataset.edit;
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
     DisabledInputs();
     const plant = plants.find(p => idModifier === p.id);
     FillInputs(
@@ -153,7 +157,24 @@ plantCard.addEventListener("click", (event) => {
     btnSubmit.textContent = "Modifier la plante";
 });
 
-function AjouterPlantes(){
+plantCard.addEventListener("click", (event) => {
+    const buttonDelete = event.target.closest("[data-delete]");
+    if (!buttonDelete) return;
+    idSupprimer = buttonDelete.dataset.delete;
+    if (idModifier === idSupprimer) {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        ShowMessage("X cette plante est en modification", "toast-error");
+        return ;
+    }
+    ShowDialogue();
+    
+});
+
+function AjouterPlantes() {
     const newPlant = {
         "id": crypto.randomUUID(),
         "name": nomInput.value,
@@ -171,7 +192,7 @@ function AjouterPlantes(){
     ShowMessage("✔ Plante ajoutée avec succée", "toast-success");
 }
 
-function ModifierPlantes(){
+function ModifierPlantes() {
     const oldPlant = plants.find(p => p.id === idModifier);
     const newPlant = {
         "id": crypto.randomUUID(),
@@ -193,8 +214,8 @@ function ModifierPlantes(){
 
 plantForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    
-    if(!idModifier) AjouterPlantes();
+
+    if (!idModifier) AjouterPlantes();
     else ModifierPlantes();
 
     ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
@@ -209,8 +230,20 @@ btnCancel.addEventListener("click", (e) => {
     ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
     btnSubmit.textContent = "Ajouter la plante";
     idModifier = null;
+    RemoveDisabled()
     Checkvalidate();
 });
+
+const dialogue = document.querySelector("#confirm-box");
+const cancleDelete = document.querySelector("#cancle-delete");
+const confirmDelete = document.querySelector("#confirm-delete");
+
+function ShowDialogue(){
+    dialogue.showModal();
+    cancleDelete.addEventListener("click" , () => {
+        dialogue.close();
+    });
+}
 
 function ShowMessage(content, style) {
 
@@ -222,7 +255,7 @@ function ShowMessage(content, style) {
         toastText.textContent = "";
         toastText.classList.remove(style);
         toastContainer.hidden = true
-    }, 2000);
+    }, 3000);
 }
 const select = document.getElementById('sections');
 

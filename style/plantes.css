@@ -728,6 +728,78 @@ main {
     font-weight: bold;
 }
 
+
+.confirm-box {
+    margin: auto;
+    width: min(92%, 380px);
+    padding: 28px 24px 24px;
+    text-align: center;
+    font-family: inherit;
+    background: #fff;
+    border: 1px solid #e3e8e0;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.confirm-box[open] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.confirm-box::backdrop {
+    background: rgba(26, 41, 33, 0.4);
+}
+
+.confirm-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #B8453B;
+    background: #fce0db;
+    border-radius: 50%;
+}
+
+.confirm-box h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a2921;
+}
+
+.confirm-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.confirm-actions button {
+    flex: 1;
+    height: 42px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.cancle-delete {
+    color: #1a2921;
+    background: #f7f7f0;
+    border: 1px solid #e3e8e0;
+}
+
+.confirm-delete {
+    color: #fff;
+    background: #B8453B;
+    border: none;
+}
+
 @media (min-width: 600px) {
     main {
         padding: 24px;
