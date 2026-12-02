@@ -44,14 +44,14 @@ const toastContainer = document.querySelector("#toast-container");
 const emptyState = document.querySelector("#emptyState");
 
 async function getPlants() {
-    if(!localStorage.getItem("plants")){
+    if (!localStorage.getItem("plants")) {
         const reponse = await fetch("data/plants.json");
         const data = await reponse.json();
         const plants = data.plants;
 
         localStorage.setItem("plants", JSON.stringify(plants));
     }
-    
+
     return JSON.parse(localStorage.getItem("plants"));
 }
 
@@ -75,7 +75,7 @@ const sortSelect = document.querySelector("#sortSelect");
 const categoryFilter = document.querySelector("#categoryFilter");
 const searchInput = document.querySelector("#searchInput");
 
-function AppliquerFiltrage(){
+function AppliquerFiltrage() {
     plants = JSON.parse(localStorage.getItem("plants"));
     let filtredData = [...plants]
     filtredData = Trie(sortSelect.value, filtredData);
@@ -84,24 +84,24 @@ function AppliquerFiltrage(){
     return filtredData;
 }
 
-sortSelect.addEventListener("change" , () => {
+sortSelect.addEventListener("change", () => {
     const filtredData = AppliquerFiltrage();
     AfficherPlants(filtredData, plantCard, emptyState);
     ReloadCount(filtredData);
 });
 
-categoryFilter.addEventListener("click" , () => {
+categoryFilter.addEventListener("click", () => {
     const filtredData = AppliquerFiltrage();
     AfficherPlants(filtredData, plantCard, emptyState);
     ReloadCount(filtredData);
 });
-searchInput.addEventListener("input" , () => {
+searchInput.addEventListener("input", () => {
     const filtredData = AppliquerFiltrage();
     AfficherPlants(filtredData, plantCard, emptyState);
     ReloadCount(filtredData);
 });
 
-resetFilters.addEventListener("click" , () => {
+resetFilters.addEventListener("click", () => {
     sortSelect.value = "default";
     categoryFilter.value = "tous";
     searchInput.value = "";
@@ -215,19 +215,26 @@ plantCard.addEventListener("click", (event) => {
         });
 
         ShowMessage("X cette plante est en modification", "toast-error");
-        return ;
+        return;
     }
     ShowDialogue();
 
-    confirmDelete.addEventListener("click" , () => {
+    confirmDelete.addEventListener("click", () => {
         dialogue.close();
+
+        plants = JSON.parse(localStorage.getItem("plants"));
         DeletePlant(plants, idSupprimer);
+        localStorage.setItem("plants", JSON.stringify(plants));
+
         idSupprimer = null;
-        AfficherPlants(plants, plantCard, emptyState);
-        ReloadCount();
+
+        const filtredData = AppliquerFiltrage();
+        AfficherPlants(filtredData, plantCard, emptyState);
+
+        ReloadCount(filtredData);
         ShowMessage("✔ Plante supprimée avec succée", "toast-error");
     });
-    
+
 });
 
 function AjouterPlantes() {
@@ -267,6 +274,7 @@ function ModifierPlantes() {
     }
     plants = JSON.parse(localStorage.getItem("plants"));
     EditPlant(plants, newPlant, idModifier);
+    localStorage.setItem("plants", JSON.stringify(plants));
     ShowMessage("✔ Plante modifiée avec succée", "toast-edit");
     idModifier = null;
     btnSubmit.textContent = "Ajouter la plante";
@@ -284,7 +292,6 @@ plantForm.addEventListener("submit", (e) => {
     Checkvalidate();
 
     const filtredData = AppliquerFiltrage();
-
     AfficherPlants(filtredData, plantCard, emptyState);
 });
 
@@ -301,9 +308,9 @@ const dialogue = document.querySelector("#confirm-box");
 const cancleDelete = document.querySelector("#cancle-delete");
 const confirmDelete = document.querySelector("#confirm-delete");
 
-function ShowDialogue(){
+function ShowDialogue() {
     dialogue.showModal();
-    cancleDelete.addEventListener("click" , () => {
+    cancleDelete.addEventListener("click", () => {
         dialogue.close();
     });
 }
