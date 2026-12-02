@@ -293,6 +293,8 @@ plantForm.addEventListener("submit", (e) => {
 
     const filtredData = AppliquerFiltrage();
     AfficherPlants(filtredData, plantCard, emptyState);
+
+    ReloadCount(filtredData);
 });
 
 btnCancel.addEventListener("click", (e) => {
