@@ -24,7 +24,6 @@ export function Trie(ordre, data) {
 
     if (ordre === "price-asc")
         return orderedData.sort((a, b) => a.price - b.price);
-    
 
     if (ordre === "price-desc")
         return orderedData.sort((a, b) => b.price - a.price);
