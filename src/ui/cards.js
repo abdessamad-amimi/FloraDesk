@@ -1,5 +1,6 @@
-export function AfficherPlants(data, container) {
+export function AfficherPlants(data, container, emptyState) {
     container.replaceChildren();
+    if(data.length === 0) emptyState.hidden = false
     data.forEach(d => {
         const plantCard = document.createElement("div");
         plantCard.classList.add("plant-card");
@@ -35,15 +36,16 @@ export function AfficherPlants(data, container) {
 
         const stockStatus = document.createElement("span");
         stockStatus.classList.add("stock-status");
+        stockStatus.style.fontWeight = "bold"
         if(d.quantity === 0){
             stockStatus.textContent = "Repture de stock";
-            stockStatus.style.color = "#B8453B";
-            stockStatus.style.backgroundColor = "#b8463b40";
+            stockStatus.style.color = "#383838";
+            stockStatus.style.backgroundColor = "#38383832";
         }
         else if(d.quantity < 6){
             stockStatus.textContent = "Stock critique";
-            stockStatus.style.color = "#BF6E1F";
-            stockStatus.style.backgroundColor = "#bf6f1f62";
+            stockStatus.style.color = "rgba(255, 0, 0, 0.98)";
+            stockStatus.style.backgroundColor = "rgba(255, 0, 0, 0.19)"
         }
         else{
             stockStatus.textContent = "Disponible";
