@@ -166,6 +166,7 @@ btnCancel.addEventListener("click", (e) => {
     ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
     btnSubmit.textContent = "Ajouter la plante";
     idModifier = null;
+    Checkvalidate();
 });
 
 function ShowMessage(content, style) {
