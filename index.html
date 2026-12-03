@@ -20,7 +20,7 @@
     <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
 
     <!-- font-awsome -->
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
@@ -53,34 +53,26 @@
             <form class="search-form">
                 <label for="city-input" class="sr-only">City name</label>
                 <input type="text" id="city-input" placeholder="Enter a city name...">
-                <button id="searchCity" type="submit">Search</button>
+                <button id="searchCity" type="submit" disabled>Search</button>
             </form>
 
-            <div class="suggetions" hidden>
+            <div id="loaderDiv" class="loader" hidden></div>
+
+            <div id="suggetionsDiv" class="suggetions" hidden>
                 <ul class="cities" id="citiesList">
-                    <li hidden><div class="loader"></div></li>
-                    <li>
-                        <span><i class="fa-solid fa-location-dot"></i>Youssoufia</span>
-                        <label>Morroco</label>
-                    </li>
-                    <li>
-                        <span><i class="fa-solid fa-location-dot"></i>Youssoufia</span>
-                        <label>Morroco</label>
-                    </li>
-                    <li>
-                        <span><i class="fa-solid fa-location-dot"></i>Youssoufia</span>
-                        <label>Morroco</label>
-                    </li>
+
                 </ul>
             </div>
 
             <div class="location-header">
                 <h2><span id="cityName">Youssoufia</span>
-                    <span id="country">Morocco</span></h2>
+                    <span id="country">Morocco</span>
+                </h2>
             </div>
 
             <div class="weather-main">
-                <div class="weather-icon">🌤️</div>
+                <div hidden id="isDay" class="weather-icon day">☀️</div>
+                <div hidden id="isNight" class="weather-icon night">🌙</div>
 
                 <div class="temperature-info">
                     <h3 id="tempTop">24°C</h3>
@@ -122,6 +114,13 @@
                 </div>
 
             </div>
+
+            <div class="weather-main" id="conseil">
+                <h3>Conseil</h3>
+                <p id="pConseil">Forte chaleur et faible risque de pluie : surveiller l'arrosage.</p>
+            </div>
+
+
         </section>
 
         <section class="stats">

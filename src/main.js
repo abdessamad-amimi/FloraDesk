@@ -7,6 +7,16 @@ select.addEventListener('change', (e) => {
 const current = location.pathname.split('/').pop() || 'index.html';
 select.value = current;
 
+const CityChoosed = {
+    id: null,
+    name: null,
+    country: null,
+    longitude: null,
+    latitude: null
+}
+
+const conseil = "";
+
 async function getPlants() {
     if (!localStorage.getItem("plants")) {
         const reponse = await fetch("data/plants.json");
@@ -152,9 +162,41 @@ const wind = document.querySelector("#wind");
 const precipitation = document.querySelector("#precipitation");
 const tempDegrès = document.querySelector("#tempDegrès");
 
+const pConseil = document.querySelector("#pConseil");
+
+function AfficherMeteo(weather) {
+    cityName.textContent = CityChoosed.name;
+    country.textContent = CityChoosed.country;
+    if(weather.is_day){
+        isDay.hidden = false;
+        isNight.hidden = true;
+        isDay.parentElement.style.background = "#e6f0e9";
+        tempTop.style.color = "#296145";
+    }
+    else{
+        isDay.hidden = true;
+        isNight.hidden = false;
+        isDay.parentElement.style.background = "black";
+        tempTop.style.color = "white";
+    }
+    tempTop.textContent = `${weather.temperature_2m} °C`;
+    humidity.textContent = `${weather.relative_humidity_2m} %`;
+    wind.textContent = `${weather.wind_speed_10m} KM/H`;
+    precipitation.textContent = `${weather.precipitation} mm`;
+    tempDegrès.textContent = `${weather.temperature_2m} °C`;
+}
+
+const isDay = document.querySelector("#isDay");
+const isNight = document.querySelector("#isNight");
+
 const citiesList = document.querySelector("#citiesList");
 
-function ViderInfos(){
+const suggetionsDiv = document.querySelector("#suggetionsDiv");
+
+const loaderDiv = document.querySelector("#loaderDiv");
+
+function ViderInfos() {
+    cityName.textContent = "-";
     country.textContent = "";
     tempTop.textContent = "-";
     humidity.textContent = "-";
@@ -163,54 +205,132 @@ function ViderInfos(){
     tempDegrès.textContent = "-";
 }
 
-function Initialize(){
+function Initialize() {
     cityName.textContent = "Veuillez rechercher une ville.";
     ViderInfos();
 }
 
 Initialize();
 
-function CityNotFound(){
-    cityName.textContent = "Aucune ville trouvée."
-    ViderInfos();
-}
+async function GetCity(city) {
+    try {
+        const api = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=5&language=en&format=json`;
 
-function LotOfRequests(){
-    cityName.textContent = "Trop de requêtes. Réessayez plus tard.";
-    ViderInfos();
-}
+        const reponse = await axios.get(api);
 
-function ServerError(){
-    cityName.textContent = "Problème du serveur. Réessayez plus tard.";
-    ViderInfos();
-}
+        if (!reponse.data.results)
+            throw new Error("mdina makaynach");
 
-function Error(){
-    cityName.textContent = "Problème du serveur. Réessayez plus tard.";
-    ViderInfos();
-}
-
-function InternetError(){
-    cityName.textContent = "Pas de connexion. Vérifiez votre internet.";
-    ViderInfos();
-}
-
-function AfficherMeteo(...info){
-
-}
-
-async function GetCity(city){
-    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=10&language=en&format=json`;
-
-    const reponse = await axios.get(url, {
-        timeout: 5000
-    });
-
-    return reponse.data.results;
+        return reponse.data.results;
+    }
+    catch (error) {
+        return false;
+    }
 
 }
 
 const city = await GetCity("youssoufia");
+console.log(city);
 
-console.log(city)
+const nameRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
 
+function CheckValidSearch(input) {
+    if (input.value.trim().length < 2) return "Saisir au moin deux caractères .";
+    if (!nameRegex.test(input.value)) return "Entrer un nom de ville valid."
+    return true;
+}
+
+cityInput.addEventListener("input", async () => {
+    try {
+        citiesList.replaceChildren();
+        suggetionsDiv.hidden = false;
+
+        const valid = CheckValidSearch(cityInput);
+        if (valid !== true) {
+            throw new Error(valid);
+        }
+
+        loaderDiv.hidden = false;
+
+        const cities = await GetCity(cityInput.value.trim().toLowerCase());
+        if (!cities) throw new Error(`Aucune ville avec le nom "${cityInput.value.trim()}"`)
+
+        citiesList.replaceChildren();
+        cities.forEach(city => {
+            const li = document.createElement("li");
+
+            const span = document.createElement("span");
+            const i = document.createElement("i");
+            i.className = "fa-solid fa-location-dot";
+            span.append(i, city.name);
+
+            const label = document.createElement("label");
+            label.textContent = city.country;
+
+            li.append(span, label);
+
+            li.addEventListener("click", () => {
+                CityChoosed.id = city.id;
+                CityChoosed.name = city.name;
+                CityChoosed.country = city.country;
+                CityChoosed.longitude = city.longitude;
+                CityChoosed.latitude = city.latitude;
+
+                suggetionsDiv.hidden = true;
+                cityInput.value = city.name;
+                searchCity.disabled = false;
+            })
+
+            citiesList.append(li);
+
+        })
+    }
+    catch (error) {
+        citiesList.replaceChildren()
+        const li = document.createElement("li");
+        const span = document.createElement("span");
+        span.style.color = "red";
+        span.style.fontWeight = "bold";
+        span.textContent = error.message;
+
+        li.append(span);
+        citiesList.append(li);
+    }
+    finally {
+        loaderDiv.hidden = true;
+    }
+});
+
+function Erreure(messsage) {
+    cityName.textContent = messsage;
+    ViderInfos();
+}
+
+async function GetWeather(object) {
+    const api = `https://api.open-meteo.com/v1/forecast?latitude=${object.latitude}&longitude=${object.longitude}&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m,precipitation,apparent_temperature,is_day`;
+
+    try {
+
+        const reponse = await axios.get(api);
+
+        const status = reponse.status;
+
+        if (status >= 400)
+            throw new Error("Problème de serveur, réessayez plus tard.");
+        if(status === 404)
+            throw new Error("Ville introuvable.");
+
+        return reponse.data.current;
+    }
+    catch (error) {
+        return error.message;
+    }
+}
+
+searchCity.addEventListener("click" , async (e) => {
+    e.preventDefault();
+    ViderInfos()
+    const weather = await GetWeather(CityChoosed);
+    console.log(weather)
+    AfficherMeteo(weather);
+})
