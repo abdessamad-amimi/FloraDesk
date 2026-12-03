@@ -1,7 +1,7 @@
 import { AfficherPlants } from "./ui/cards.js";
 import { Filtre, Recherche, Trie } from "./ui/filters.js";
 import { AddPlant, DeletePlant, EditPlant, FillInputs, ResetInputs } from "./ui/form.js";
-import { validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
+import { validateImage, validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
 
 let idModifier = null;
 let idSupprimer = null;
@@ -13,6 +13,7 @@ const categorieError = document.querySelector("#categorie-error").querySelector(
 const expositionError = document.querySelector("#exposition-error").querySelector("p");
 const quantiteError = document.querySelector("#quantite-error").querySelector("p");
 const prixError = document.querySelector("#prix-error").querySelector("p");
+const imageError = document.querySelector("#image-error").querySelector("p");
 
 const nomInput = document.querySelector("#nom");
 const categorieInput = document.querySelector("#categorie");
@@ -119,7 +120,7 @@ const patterns = {
 
 let valid = "";
 
-function Checkvalidate() {
+async function Checkvalidate() {
 
     let validity = true;
 
@@ -138,6 +139,9 @@ function Checkvalidate() {
     valid = validateQuantity(quantiteInput, patterns.positive);
     if (valid !== "") validity = false;
 
+    valid = await validateImage(image.value);
+    if(valid !== "") validity = false;
+
     if (validity) {
         btnSubmit.classList.remove("disabled");
         btnSubmit.disabled = false;
@@ -150,42 +154,49 @@ function Checkvalidate() {
 
 }
 
-nomInput.addEventListener("input", () => {
+nomInput.addEventListener("input", async () => {
     valid = validateName(nomInput, patterns.name);
     if (valid !== "") nomError.textContent = valid;
     else nomError.textContent = "";
-    Checkvalidate();
+    await Checkvalidate();
 });
 
-categorieInput.addEventListener("change", () => {
+categorieInput.addEventListener("change", async () => {
     valid = validateSelect(categorieInput, "catégorie");
     if (valid !== "") categorieError.textContent = valid;
     else categorieError.textContent = "";
-    Checkvalidate();
+    await Checkvalidate();
 });
 
-expositionInput.addEventListener("change", () => {
+expositionInput.addEventListener("change", async () => {
     valid = validateSelect(expositionInput, "exposition");
     if (valid !== "") expositionError.textContent = valid;
     else expositionError.textContent = "";
-    Checkvalidate();
+    await Checkvalidate();
 });
 
-prixInput.addEventListener("input", () => {
+prixInput.addEventListener("input", async () => {
     valid = validatePrice(prixInput, patterns.decimal);
     if (valid !== "") prixError.textContent = valid;
     else prixError.textContent = "";
-    Checkvalidate();
+    await Checkvalidate();
 });
 
-quantiteInput.addEventListener("input", () => {
+quantiteInput.addEventListener("input", async () => {
     valid = validateQuantity(quantiteInput, patterns.positive);
     if (valid !== "") quantiteError.textContent = valid;
     else quantiteError.textContent = "";
-    Checkvalidate();
+    await Checkvalidate();
 });
 
-plantCard.addEventListener("click", (event) => {
+image.addEventListener("input" , async () => {
+    valid = await validateImage(image.value);
+    if(valid !== "") imageError.textContent = valid;
+    else imageError.textContent = "";
+    await Checkvalidate();
+})
+
+plantCard.addEventListener("click", async (event) => {
     const buttonEdit = event.target.closest("[data-edit]");
     if (!buttonEdit) return;
     idModifier = buttonEdit.dataset.edit;
@@ -199,7 +210,7 @@ plantCard.addEventListener("click", (event) => {
         [nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput],
         [plant.name, plant.price, plant.quantity, plant.category, plant.image, plant.exposition]
     )
-    Checkvalidate();
+    await Checkvalidate();
 
     btnSubmit.textContent = "Modifier la plante";
 });
@@ -247,7 +258,7 @@ function AjouterPlantes() {
         "watering": "Non saisie",
         "quantity": Number(quantiteInput.value),
         "price": Number(prixInput.value),
-        "image": "https://raw.githubusercontent.com/abdessamad-amimi/FloraDesk/feature/add-plants/assets/images/no_image.png"
+        "image": image.value || "https://raw.githubusercontent.com/abdessamad-amimi/FloraDesk/feature/add-plants/assets/images/no_image.png"
     }
 
     plants = JSON.parse(localStorage.getItem("plants"));
@@ -281,7 +292,7 @@ function ModifierPlantes() {
     RemoveDisabled();
 }
 
-plantForm.addEventListener("submit", (e) => {
+plantForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     if (!idModifier) AjouterPlantes();
@@ -289,7 +300,7 @@ plantForm.addEventListener("submit", (e) => {
 
     ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
 
-    Checkvalidate();
+    await Checkvalidate();
 
     const filtredData = AppliquerFiltrage();
     AfficherPlants(filtredData, plantCard, emptyState);
@@ -297,13 +308,13 @@ plantForm.addEventListener("submit", (e) => {
     ReloadCount(filtredData);
 });
 
-btnCancel.addEventListener("click", (e) => {
+btnCancel.addEventListener("click", async (e) => {
     e.preventDefault();
     ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
     btnSubmit.textContent = "Ajouter la plante";
     idModifier = null;
     RemoveDisabled()
-    Checkvalidate();
+    await Checkvalidate();
 });
 
 const dialogue = document.querySelector("#confirm-box");

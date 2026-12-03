@@ -58,6 +58,8 @@ let stockCritique = [];
 
 let totalCritique = 0;
 
+let nonRepture = 0;
+
 let aromatique = 0;
 let interieur = 0;
 let fruitière = 0;
@@ -72,6 +74,8 @@ function InitializeAll() {
     stockCritique = [];
 
     totalCritique = 0;
+
+    nonRepture = 0;
 
     aromatique = 0;
     interieur = 0;
@@ -90,6 +94,8 @@ function CalculerStats() {
     valeurStock = plants.reduce((acc, val) => acc + val.quantity * val.price, 0);
 
     stockCritique = plants.filter(plant => plant.quantity <= 5);
+
+    nonRepture = plants.filter(p => p.quantity > 0).length;
 
     totalCritique = stockCritique.length;
 
@@ -130,7 +136,7 @@ function AfficherStats() {
 
     totalLabel.textContent = totalPlants;
     totalValeurLabel.textContent = `${valeurStock} DH`;
-    totalCritiqueLabel.textContent = totalCritique;
+    totalCritiqueLabel.textContent = nonRepture;
 
     ShowCritique(stockCritique);
 
@@ -222,8 +228,11 @@ function AfficherMeteo(weather) {
         const p = document.createElement("p");
         p.textContent = conseil[1];
 
-        pConseil.append(h3, p);
-    })
+        const div = document.createElement("div");
+
+        div.append(h3, p);
+        pConseil.append(div);
+    });
 }
 
 const isDay = document.querySelector("#isDay");

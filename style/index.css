@@ -465,6 +465,12 @@ main {
     padding: 15px;
 }
 
+#conseil > div{
+    display: flex;
+    flex-direction: row;
+    align-items: center !important;
+}
+
 #conseil h3 {
     color: #296145;
     font-size: 12px;

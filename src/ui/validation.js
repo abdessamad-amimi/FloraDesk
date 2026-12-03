@@ -27,9 +27,9 @@ export function validateSelect(option, champ) {
 export function validatePrice(input, pattern) {
     const value = input.value.trim();
 
-    if(value == "") return "Le prix est obligatoire";
+    if (value == "") return "Le prix est obligatoire";
 
-    if(!pattern.test(value) || value < 0) return "Entrer un prix valid";
+    if (!pattern.test(value) || value < 0) return "Entrer un prix valid";
 
     return "";
 }
@@ -37,9 +37,35 @@ export function validatePrice(input, pattern) {
 export function validateQuantity(input, pattern) {
     const value = input.value.trim();
 
-    if(value == "") return "La quantité est obligatoire";
+    if (value == "") return "La quantité est obligatoire";
 
-    if(!pattern.test(value) || value < 1) return "Entrer une quantitée valid";
+    if (!pattern.test(value) || value < 0) return "Entrer une quantitée valid";
 
     return "";
+}
+
+function IsValidImage(url) {
+    return new Promise((resolve) => {
+        const img = new Image();
+
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+
+        img.src = url;
+    });
+}
+
+export async function validateImage(input) {
+    const url = input;
+    console.log(url)
+
+    if(url === "") return "";
+
+    const isValid = await IsValidImage(url);
+
+    if (!isValid) {
+        return "Entrer un URL d'une image valid.";
+    } else {
+        return "";
+    }
 }
