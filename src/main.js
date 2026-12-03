@@ -162,18 +162,44 @@ const wind = document.querySelector("#wind");
 const precipitation = document.querySelector("#precipitation");
 const tempDegrès = document.querySelector("#tempDegrès");
 
-const pConseil = document.querySelector("#pConseil");
+const pConseil = document.querySelector("#conseil");
+
+function getConseil(temperature, rain, wind) {
+    const conseils = [];
+
+    if (temperature >= 35) {
+        conseils.push(["🌡️ Forte chaleur :","surveillez l'hydratation de vos plantes."]);
+    }
+
+    if (temperature <= 5) {
+        conseils.push(["❄️ Température très basse :","protégez les plantes sensibles au froid."]);
+    }
+
+    if (rain >= 70) {
+        conseils.push(["🌧️ Risque élevé de pluie :","vérifiez l'humidité du sol avant d'arroser."]);
+    }
+
+    if (wind >= 50) {
+        conseils.push(["💨 Vent fort :","protégez les plantes fragiles et stabilisez les pots."]);
+    }
+
+    if (conseils.length === 0) {
+        conseils.push(["🌱 Conditions favorables :","continuez à surveiller régulièrement vos plantes."]);
+    }
+
+    return conseils;
+}
 
 function AfficherMeteo(weather) {
-    cityName.textContent = CityChoosed.name;
+    cityName.textContent = CityChoosed.name + ", ";
     country.textContent = CityChoosed.country;
-    if(weather.is_day){
+    if (weather.is_day) {
         isDay.hidden = false;
         isNight.hidden = true;
         isDay.parentElement.style.background = "#e6f0e9";
         tempTop.style.color = "#296145";
     }
-    else{
+    else {
         isDay.hidden = true;
         isNight.hidden = false;
         isDay.parentElement.style.background = "black";
@@ -184,6 +210,20 @@ function AfficherMeteo(weather) {
     wind.textContent = `${weather.wind_speed_10m} KM/H`;
     precipitation.textContent = `${weather.precipitation} mm`;
     tempDegrès.textContent = `${weather.temperature_2m} °C`;
+
+    const conseil = getConseil(weather.temperature_2m, weather.precipitation, weather.wind_speed_10m);
+
+    pConseil.replaceChildren();
+
+    conseil.forEach(conseil => {
+        const h3 = document.createElement("h3");
+        h3.textContent = conseil[0];
+
+        const p = document.createElement("p");
+        p.textContent = conseil[1];
+
+        pConseil.append(h3, p);
+    })
 }
 
 const isDay = document.querySelector("#isDay");
@@ -317,8 +357,6 @@ async function GetWeather(object) {
 
         if (status >= 400)
             throw new Error("Problème de serveur, réessayez plus tard.");
-        if(status === 404)
-            throw new Error("Ville introuvable.");
 
         return reponse.data.current;
     }
@@ -327,10 +365,15 @@ async function GetWeather(object) {
     }
 }
 
-searchCity.addEventListener("click" , async (e) => {
+searchCity.addEventListener("click", async (e) => {
     e.preventDefault();
-    ViderInfos()
-    const weather = await GetWeather(CityChoosed);
-    console.log(weather)
-    AfficherMeteo(weather);
+    ViderInfos();
+    let weather = null;
+    try {
+        weather = await GetWeather(CityChoosed);
+        AfficherMeteo(weather);
+    }
+    catch (error) {
+        cityName.textContent = error.message;
+    }
 })
