@@ -1,3 +1,12 @@
+const select = document.getElementById('sections');
+
+select.addEventListener('change', (e) => {
+    window.location.href = e.target.value;
+});
+
+const current = location.pathname.split('/').pop() || 'index.html';
+select.value = current;
+
 async function getPlants() {
     if (!localStorage.getItem("plants")) {
         const reponse = await fetch("data/plants.json");
@@ -130,50 +139,80 @@ function AfficherStats() {
 
 AfficherStats();
 
-async function getWeather(city) {
+// =========================== METEO API (12/02/2026) =====================
 
-    const params = {
-        latitude: city.latitude,
-        longitude: city.longitude,
+const cityInput = document.querySelector("#city-input");
+const searchCity = document.querySelector("#searchCity");
 
-        current: [
-            "temperature_2m",
-            "relative_humidity_2m",
-            "apparent_temperature",
-            "weather_code",
-            "wind_speed_10m"
-        ].join(","),
+const cityName = document.querySelector("#cityName");
+const country = document.querySelector("#country");
+const tempTop = document.querySelector("#tempTop");
+const humidity = document.querySelector("#humidity");
+const wind = document.querySelector("#wind");
+const precipitation = document.querySelector("#precipitation");
+const tempDegrès = document.querySelector("#tempDegrès");
 
-        daily: [
-            "weather_code",
-            "temperature_2m_max",
-            "temperature_2m_min",
-            "precipitation_probability_max",
-            "uv_index_max"
-        ].join(","),
+const citiesList = document.querySelector("#citiesList");
 
-        timezone: "auto",
-        forecast_days: 5
-    };
-
-    const url = new URL("https://api.open-meteo.com/v1/forecast");
-
-    url.search = new URLSearchParams(params);
-
-    const response = await fetch(url);
-
-    if (!response.ok) {
-        throw new Error("Weather request failed");
-    }
-
-    return await response.json();
+function ViderInfos(){
+    country.textContent = "";
+    tempTop.textContent = "-";
+    humidity.textContent = "-";
+    wind.textContent = "-";
+    precipitation.textContent = "-";
+    tempDegrès.textContent = "-";
 }
 
-const select = document.getElementById('sections');
+function Initialize(){
+    cityName.textContent = "Veuillez rechercher une ville.";
+    ViderInfos();
+}
 
-select.addEventListener('change', (e) => {
-    window.location.href = e.target.value;
-});
+Initialize();
 
-const current = location.pathname.split('/').pop() || 'index.html';
-select.value = current;
+function CityNotFound(){
+    cityName.textContent = "Aucune ville trouvée."
+    ViderInfos();
+}
+
+function LotOfRequests(){
+    cityName.textContent = "Trop de requêtes. Réessayez plus tard.";
+    ViderInfos();
+}
+
+function ServerError(){
+    cityName.textContent = "Problème du serveur. Réessayez plus tard.";
+    ViderInfos();
+}
+
+function Error(){
+    cityName.textContent = "Problème du serveur. Réessayez plus tard.";
+    ViderInfos();
+}
+
+function InternetError(){
+    cityName.textContent = "Pas de connexion. Vérifiez votre internet.";
+    ViderInfos();
+}
+
+function AfficherMeteo(...info){
+
+}
+
+
+
+async function GetCity(city){
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=10&language=en&format=json`;
+
+    const reponse = await axios.get(url, {
+        timeout: 5000
+    });
+
+    return reponse.data.results;
+
+}
+
+const city = await GetCity("youssoufia");
+
+console.log(city)
+
