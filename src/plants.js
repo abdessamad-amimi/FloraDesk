@@ -51,10 +51,10 @@ const weatherLoader = document.querySelector(".weatherLoader");
 
 async function getPlants() {
     try {
-        
+        weatherLoader.hidden = false;
         errorState.hidden = true;
         if (!localStorage.getItem("plants")) {
-            const reponse = await fetch("data/plant.json");
+            const reponse = await fetch("data/plants.json");
             if(!reponse.ok){
                 if(reponse.status >= 400)
                     throw new Error(`Requête invalide : vérifiez les informations envoyées.`);
@@ -69,8 +69,10 @@ async function getPlants() {
     } catch(error){
         errorState.hidden = false;
         errorText.textContent = error.message;
+        return [];
     }
     finally{
+        weatherLoader.hidden = true;
     }
 }
 

@@ -17,15 +17,23 @@ const CityChoosed = {
 }
 
 async function getPlants() {
-    if (!localStorage.getItem("plants")) {
-        const reponse = await fetch("data/plants.json");
-        const data = await reponse.json();
-        const plants = data.plants;
+    try {
+        if (!localStorage.getItem("plants")) {
+            const reponse = await fetch("data/plants.json");
+            if(!reponse.ok){
+                if(reponse.status >= 400)
+                    throw new Error(`Requête invalide : vérifiez les informations envoyées.`);
+            }
+            const data = await reponse.json();
+            const plants = data.plants;
 
-        localStorage.setItem("plants", JSON.stringify(plants));
+            localStorage.setItem("plants", JSON.stringify(plants));
+        }
+
+        return JSON.parse(localStorage.getItem("plants"));
+    } catch(error){
+        return [];
     }
-
-    return JSON.parse(localStorage.getItem("plants"));
 }
 
 let plants = await getPlants();
@@ -87,10 +95,10 @@ function InitializeAll() {
     ornemental = 0;
 }
 
-function CalculerStats() {
+async function CalculerStats() {
     InitializeAll();
 
-    plants = JSON.parse(localStorage.getItem("plants"));
+    plants = await getPlants();
 
     const categorie = [];
     plants.forEach(p => {
@@ -144,8 +152,8 @@ function ShowCritique(critique) {
     })
 }
 
-function AfficherStats() {
-    CalculerStats();
+async function AfficherStats() {
+    await CalculerStats();
 
     totalLabel.textContent = totalPlants;
     totalValeurLabel.textContent = `${valeurStock} DH`;
@@ -168,7 +176,7 @@ function AfficherStats() {
     bar5.style.width = `${(ornemental / totalPlants) * 100}%`;
 }
 
-AfficherStats();
+await AfficherStats();
 
 // =========================== METEO API (12/02/2026) =====================
 
