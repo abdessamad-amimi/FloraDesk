@@ -111,7 +111,7 @@ sortSelect.addEventListener("change", () => {
     ReloadCount(filtredData);
 });
 
-categoryFilter.addEventListener("click", () => {
+categoryFilter.addEventListener("change", () => {
     const filtredData = AppliquerFiltrage();
     AfficherPlants(filtredData, plantCard, emptyState);
     ReloadCount(filtredData);
@@ -294,7 +294,7 @@ function AjouterPlantes() {
 function ModifierPlantes() {
     const oldPlant = plants.find(p => p.id === idModifier);
     const newPlant = {
-        "id": crypto.randomUUID(),
+        "id": oldPlant.id,
         "name": nomInput.value,
         "scientificName": oldPlant.scientificName,
         "category": categorieInput.value,

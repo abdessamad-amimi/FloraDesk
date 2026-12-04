@@ -6,8 +6,8 @@ export function Trie(ordre, data) {
 
     if (ordre === "name-asc")
         return orderedData.sort((a, b) => {
-            const nameA = a.name.toUpperCase();
-            const nameB = b.name.toUpperCase();
+            const nameA = a.name.toLowerCase();
+            const nameB = b.name.toLowerCase();
             if (nameA < nameB) return -1;
             if (nameA > nameB) return 1;
             return 0;
@@ -15,8 +15,8 @@ export function Trie(ordre, data) {
 
     if (ordre === "name-desc")
         return orderedData.sort((a, b) => {
-            const nameA = a.name.toUpperCase();
-            const nameB = b.name.toUpperCase();
+            const nameA = a.name.toLowerCase();
+            const nameB = b.name.toLowerCase();
             if (nameA < nameB) return 1;
             if (nameA > nameB) return -1;
             return 0;
@@ -44,6 +44,6 @@ export function Filtre(value, data) {
 }
 
 export function Recherche(value, data){
-    return data.filter(d => d.name.toLowerCase().startsWith(value) || 
-                        d.scientificName.toLowerCase().startsWith(value))
+    return data.filter(d => d.name.toLowerCase().trim().includes(value.toLowerCase()) || 
+                        (d.scientificName ?? "").toLowerCase().trim().includes(value.toLowerCase()))
 }

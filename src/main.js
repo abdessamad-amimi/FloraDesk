@@ -164,6 +164,12 @@ async function AfficherStats() {
 
     ShowCritique(stockCritique);
 
+    if (totalPlants === 0) {
+        [pourc1, pourc2, pourc3, pourc4, pourc5].forEach(p => p.textContent = "0 %");
+        [bar1, bar2, bar3, bar4, bar5].forEach(b => b.style.width = "0%");
+        return;
+    }
+
     pourc1.textContent = `${((aromatique * 100) / totalPlants).toFixed(2)} %`;
     pourc2.textContent = `${((interieur * 100) / totalPlants).toFixed(2)} %`;
     pourc3.textContent = `${((fruitière * 100) / totalPlants).toFixed(2)} %`;
@@ -429,7 +435,7 @@ try {
 
     let object = null;
 
-    if(!localStorage.getItem("city")){
+    if (!localStorage.getItem("city")) {
         object = await GetWeather({ latitude: 32.24634, longitude: -8.52941 });
         console.log(object)
         CityChoosed.country = "Maroc";
@@ -439,7 +445,7 @@ try {
         CityChoosed.is_day = object.is_day;
         console.log(CityChoosed)
         localStorage.setItem("city", JSON.stringify(CityChoosed))
-    }else{
+    } else {
         CityChoosed = JSON.parse(localStorage.getItem("city"));
     }
 

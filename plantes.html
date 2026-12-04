@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Gestion des plantes</title>
 
     <!-- css -->
     <link rel="stylesheet" href="style/plantes.css">
@@ -73,7 +73,7 @@
                     <div class="form-group">
                         <label for="nom">Nom de la plante *</label>
                         <input type="text" id="nom" name="nom" placeholder="Ex : Monstera deliciosa"
-                            aria-describedby="nom-error nom-success" maxlength="50" required>
+                            aria-describedby="nom-error" maxlength="50" required>
                         <div class="error-messages" id="nom-error" aria-live="polite">
                             <p></p>
                         </div>
@@ -81,14 +81,14 @@
 
                     <div class="form-group">
                         <label for="categorie">Catégorie *</label>
-                        <select id="categorie" name="categorie" aria-describedby="categorie-error categorie-success"
+                        <select id="categorie" name="categorie" aria-describedby="categorie-error"
                             required>
                             <option value="">Choisir une catégorie</option>
                             <option value="Plante d'intérieur">Plante d'intérieur</option>
                             <option value="Aromatique">Aromatique</option>
                             <option value="Arbre fruitier">Arbre fruitier</option>
                             <option value="Succulente">Succulente</option>
-                            <option value="Plante d'extérieur">Plante d'extérieur</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
                         </select>
                         <div class="error-messages" id="categorie-error" aria-live="polite">
                             <p></p>
@@ -97,7 +97,7 @@
 
                     <div class="form-group">
                         <label for="exposition">Exposition *</label>
-                        <select id="exposition" name="exposition" aria-describedby="exposition-error exposition-success"
+                        <select id="exposition" name="exposition" aria-describedby="exposition-error"
                             required>
                             <option value="">Choisir l'exposition</option>
                             <option value="Plein soleil">Plein soleil</option>
@@ -113,7 +113,7 @@
                     <div class="form-group">
                         <label for="quantite">Quantité *</label>
                         <input type="number" id="quantite" name="quantite" placeholder="Ex : 25" min="0" step="1"
-                            aria-describedby="quantite-error quantite-success" required max="50">
+                            aria-describedby="quantite-error" required maxlength="50">
                         <div class="error-messages" id="quantite-error" aria-live="polite">
                             <p></p>
                         </div>
@@ -122,7 +122,7 @@
                     <div class="form-group">
                         <label for="prix">Prix unitaire (DH) *</label>
                         <input type="number" id="prix" name="prix" placeholder="Ex : 45.00" min="0" step="0.01"
-                            aria-describedby="prix-error prix-success" max="50" required>
+                            aria-describedby="prix-error" maxlength="50" required>
                         <div class="error-messages" id="prix-error" aria-live="polite">
                             <p></p>
                         </div>
@@ -131,7 +131,7 @@
                     <div class="form-group">
                         <label for="image">URL de l'image <span>(Optionnel)</span></label>
                         <input type="url" id="image" name="image" placeholder="https://exemple.com/image.jpg"
-                            aria-describedby="image-error image-success">
+                            aria-describedby="image-error">
                         <div class="error-messages" id="image-error" aria-live="polite">
                             <p></p>
                         </div>
@@ -174,7 +174,7 @@
                             <option value="Aromatique">Aromatique</option>
                             <option value="Arbre fruitier">Arbre fruitier</option>
                             <option value="Succulente">Succulente</option>
-                            <option value="Plante d'extérieur">Plante d'extérieur</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
                         </select>
                     </div>
 
@@ -205,7 +205,7 @@
                 </div>
 
                 <div class="empty-state" id="errorState" hidden>
-                    <h3 id="emptyTitle">Aucune plante trouvée</h3>
+                    <h3 id="errorTitle">Aucune plante trouvée</h3>
                     <p id="errorText"></p>
                 </div>
             </article>
