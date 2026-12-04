@@ -18,12 +18,20 @@ body {
     color: var(--text-color);
 }
 
+main,
+header,
+footer {
+    padding: 20px !important;
+}
+
 img {
     display: block;
     max-width: 100%;
 }
 
-button, input, select {
+button,
+input,
+select {
     font-family: inherit;
 }
 
@@ -32,6 +40,7 @@ header {
     top: 0;
     z-index: 50;
     background: white;
+    width: 100%;
 }
 
 .site-header {
@@ -103,26 +112,43 @@ header {
 }
 
 main {
-    max-width: 1180px;
+    /* max-width: 1180px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 20px; */
+}
+
+#ajouter {
+    padding: 8px 15px;
+    font-size: 12px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+}
+
+#dialogueForm {
+    /* width: 90%;
+    max-width: 380px;
+    margin: auto; */
 }
 
 .form-card {
-    max-width: 750px;
+    /* max-width: 750px;
     margin: 0 auto 30px;
     padding: 20px;
     background: white;
     border: 1px solid var(--border-color);
-    border-radius: 10px;
+    border-radius: 10px; */
 }
 
 .form-header {
     margin-bottom: 20px;
 }
 
-.form-header h2 {
+.form-header h1 {
     margin-bottom: 8px;
+    font-size: 24px;
 }
 
 .form-header p {
@@ -156,7 +182,8 @@ main {
     font-weight: normal;
 }
 
-.form-group input, .form-group select {
+.form-group input,
+.form-group select {
     width: 100%;
     padding: 10px;
     font-size: 16px;
@@ -164,7 +191,8 @@ main {
     border-radius: 8px;
 }
 
-.form-group input:focus, .form-group select:focus {
+.form-group input:focus,
+.form-group select:focus {
     border-color: var(--main-color);
     outline: none;
 }
@@ -257,7 +285,8 @@ main {
     font-weight: bold;
 }
 
-.filter-field input, .filter-field select {
+.filter-field input,
+.filter-field select {
     padding: 10px;
     font-size: 16px;
     border: 1px solid #ccc;
@@ -369,13 +398,15 @@ main {
     border-bottom: 1px solid var(--border-color);
 }
 
-.plant-details div, .plant-footer div {
+.plant-details div,
+.plant-footer div {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.plant-details span, .plant-footer span {
+.plant-details span,
+.plant-footer span {
     color: gray;
     font-size: 12px;
 }
@@ -575,6 +606,7 @@ main {
     -webkit-animation: spin 2s linear infinite;
     animation: spin 2s linear infinite;
 }
+
 @-webkit-keyframes spin {
     0% {
         -webkit-transform: rotate(0deg);
@@ -626,6 +658,22 @@ main {
     .site-header {
         padding: 14px 32px;
     }
+
+    #ajouter {
+        padding: 12px 18px;
+        font-size: 14px;
+        font-weight: bold;
+        border: none;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+    }
+
+    main,
+    header,
+    footer {
+        padding: 20px 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
@@ -635,5 +683,11 @@ main {
 
     .filter-field.search {
         grid-column: auto;
+    }
+
+    main,
+    header,
+    footer {
+        padding: 20px 150px !important;
     }
 }

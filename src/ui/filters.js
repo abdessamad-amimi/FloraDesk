@@ -38,7 +38,7 @@ export function Trie(ordre, data) {
 
 export function Filtre(value, data) {
 
-    if (value === "tous") return data;
+    if (value === "") return data;
 
     return data.filter(d => d.category === value)
 }

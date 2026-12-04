@@ -49,90 +49,9 @@
     </header>
 
     <main>
-        <section class="current-weather">
-            <form class="search-form">
-                <label for="city-input" class="sr-only">City name</label>
-                <input type="text" id="city-input" placeholder="Enter a city name...">
-                <button id="searchCity" type="submit" disabled>Search</button>
-            </form>
-
-            <div id="loaderDiv" class="loader" hidden></div>
-
-            <div id="suggetionsDiv" class="suggetions" hidden>
-                <ul class="cities" id="citiesList">
-
-                </ul>
-            </div>
-
-            <div class="location-header">
-                <h2>
-                    <span id="cityName"></span>
-                    <span id="country"></span>
-                </h2>
-                <div class="weatherLoader loader" hidden></div>
-            </div>
-
-            <div class="weather-main">
-                <div class="weatherLoader loader" hidden></div>
-                <div hidden id="isDay" class="weather-icon day">☀️</div>
-                <div hidden id="isNight" class="weather-icon night">🌙</div>
-
-                <div class="temperature-info">
-                    <h3 id="tempTop"></h3>
-                </div>
-                <div class="weatherLoader loader" hidden></div>
-            </div>
-
-            <div class="weather-details">
-
-                <div class="weather-detail">
-                    <div class="detail-label">
-                        <span>💧</span>
-                        <h3>Humidité</h3>
-                    </div>
-                    <strong id="humidity"></strong>
-                    <div class="weatherLoader loader" hidden></div>
-                </div>
-
-                <div class="weather-detail">
-                    <div class="detail-label">
-                        <span>🌬️</span>
-                        <h3>La vitesse du vent</h3>
-                    </div>
-                    <strong id="wind"></strong>
-                    <div class="weatherLoader loader" hidden></div>
-                </div>
-
-                <div class="weather-detail">
-                    <div class="detail-label">
-                        <span>🌧️</span>
-                        <h3>Precipitation</h3>
-                    </div>
-                    <strong id="precipitation"></strong>
-                    <div class="weatherLoader loader" hidden></div>
-                </div>
-
-                <div class="weather-detail">
-                    <div class="detail-label">
-                        <span>🌡️</span>
-                        <h3>Température</h3>
-                    </div>
-                    <strong id="tempDegrès"></strong>
-                    <div class="weatherLoader loader" hidden></div>
-                </div>
-
-            </div>
-
-            <div class="weather-main" id="conseil">
-                <div class="weatherLoader loader" hidden></div>
-            </div>
-
-
-        </section>
-
         <section class="stats">
             <div class="top">
-                <h2>Vue d'ensemble</h2>
+                <h1>Vue d'ensemble</h1>
                 <p>Votre pépinière en un coup d'œil</p>
             </div>
 
@@ -213,6 +132,88 @@
             </div>
 
         </section>
+
+        <section class="current-weather">
+        <h2>Consulter le météo</h2>
+        <form class="search-form">
+            <label for="city-input" class="sr-only">City name</label>
+            <input type="text" id="city-input" placeholder="Enter a city name...">
+            <button id="searchCity" type="submit" disabled>Search</button>
+        </form>
+
+        <div id="loaderDiv" class="loader" hidden></div>
+
+        <div id="suggetionsDiv" class="suggetions" hidden>
+            <ul class="cities" id="citiesList">
+
+            </ul>
+        </div>
+
+        <div class="location-header">
+            <h2>
+                <span id="cityName"></span>
+                <span id="country"></span>
+            </h2>
+            <div class="weatherLoader loader" hidden></div>
+        </div>
+
+        <div class="weather-main">
+            <div class="weatherLoader loader" hidden></div>
+            <div hidden id="isDay" class="weather-icon day">☀️</div>
+            <div hidden id="isNight" class="weather-icon night">🌙</div>
+
+            <div class="temperature-info">
+                <h3 id="tempTop"></h3>
+            </div>
+            <div class="weatherLoader loader" hidden></div>
+        </div>
+
+        <div class="weather-details">
+
+            <div class="weather-detail">
+                <div class="detail-label">
+                    <span>💧</span>
+                    <h3>Humidité</h3>
+                </div>
+                <strong id="humidity"></strong>
+                <div class="weatherLoader loader" hidden></div>
+            </div>
+
+            <div class="weather-detail">
+                <div class="detail-label">
+                    <span>🌬️</span>
+                    <h3>La vitesse du vent</h3>
+                </div>
+                <strong id="wind"></strong>
+                <div class="weatherLoader loader" hidden></div>
+            </div>
+
+            <div class="weather-detail">
+                <div class="detail-label">
+                    <span>🌧️</span>
+                    <h3>Precipitation</h3>
+                </div>
+                <strong id="precipitation"></strong>
+                <div class="weatherLoader loader" hidden></div>
+            </div>
+
+            <div class="weather-detail">
+                <div class="detail-label">
+                    <span>🌡️</span>
+                    <h3>Température</h3>
+                </div>
+                <strong id="tempDegrès"></strong>
+                <div class="weatherLoader loader" hidden></div>
+            </div>
+
+        </div>
+
+        <div class="weather-main" id="conseil">
+            <div class="weatherLoader loader" hidden></div>
+        </div>
+
+
+    </section>
     </main>
 
     <footer class="site-footer">

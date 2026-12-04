@@ -6,8 +6,6 @@ import { validateImage, validateName, validatePrice, validateQuantity, validateS
 let idModifier = null;
 let idSupprimer = null;
 
-
-
 const nomError = document.querySelector("#nom-error").querySelector("p");
 const categorieError = document.querySelector("#categorie-error").querySelector("p");
 const expositionError = document.querySelector("#exposition-error").querySelector("p");
@@ -21,6 +19,7 @@ const expositionInput = document.querySelector("#exposition");
 const quantiteInput = document.querySelector("#quantite");
 const prixInput = document.querySelector("#prix");
 const image = document.querySelector("#image");
+
 
 function DisabledInputs() {
     nomInput.disabled = true;
@@ -55,8 +54,8 @@ async function getPlants() {
         errorState.hidden = true;
         if (!localStorage.getItem("plants")) {
             const reponse = await fetch("data/plants.json");
-            if(!reponse.ok){
-                if(reponse.status >= 400)
+            if (!reponse.ok) {
+                if (reponse.status >= 400)
                     throw new Error(`Requête invalide : vérifiez les informations envoyées.`);
             }
             const data = await reponse.json();
@@ -66,12 +65,12 @@ async function getPlants() {
         }
 
         return JSON.parse(localStorage.getItem("plants"));
-    } catch(error){
+    } catch (error) {
         errorState.hidden = false;
         errorText.textContent = error.message;
         return [];
     }
-    finally{
+    finally {
         weatherLoader.hidden = true;
     }
 }
@@ -95,6 +94,30 @@ const resetFilters = document.querySelector("#resetFilters");
 const sortSelect = document.querySelector("#sortSelect");
 const categoryFilter = document.querySelector("#categoryFilter");
 const searchInput = document.querySelector("#searchInput");
+
+function AppendCategories(select, default_) {
+    const AllCategories = [];
+    plants.forEach(p => {
+        if (!AllCategories.includes(p.category)) {
+            AllCategories.push(p.category);
+        }
+    });
+    select.replaceChildren();
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = default_;
+    select.append(option);
+
+    AllCategories.forEach(c => {
+        const option = document.createElement("option");
+        option.value = c;
+        option.textContent = c;
+        select.append(option)
+    });
+}
+
+AppendCategories(categorieInput, "Choisir une catégorie");
+AppendCategories(categoryFilter, "Afficher tous");
 
 function AppliquerFiltrage() {
     plants = JSON.parse(localStorage.getItem("plants"));

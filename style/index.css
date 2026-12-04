@@ -23,6 +23,12 @@ header {
     background: white;
 }
 
+main,
+header,
+footer {
+    padding: 20px !important;
+}
+
 .sr-only {
     position: absolute;
     width: 1px;
@@ -665,6 +671,12 @@ main {
     .weather-detail strong {
         font-size: 22px;
     }
+
+    main,
+    header,
+    footer {
+        padding: 20px 100px !important;
+    }
 }
 
 @media (min-width: 1024px) {
@@ -710,5 +722,11 @@ main {
 
     .overview {
         width: 70%;
+    }
+
+    main,
+    header,
+    footer {
+        padding: 20px 150px !important;
     }
 }

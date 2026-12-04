@@ -128,6 +128,7 @@ async function CalculerStats() {
         if (plant.category === "Succulente") succelente += plant.quantity;
         if (plant.category === "Plante ornementale") ornemental += plant.quantity;
     })
+
 }
 
 function ShowCritique(critique) {
