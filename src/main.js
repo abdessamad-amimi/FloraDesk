@@ -8,20 +8,21 @@ select.value = current;
 
 const weatherLoader = document.querySelectorAll(".weatherLoader");
 
-const CityChoosed = {
+let CityChoosed = {
     id: null,
-    name: "Youssoufia",
-    country: "Maroc",
-    longitude: -8.52941,
-    latitude: 32.24634
+    name: null,
+    country: null,
+    longitude: null,
+    latitude: null,
+    is_day: null
 }
 
 async function getPlants() {
     try {
         if (!localStorage.getItem("plants")) {
             const reponse = await fetch("data/plants.json");
-            if(!reponse.ok){
-                if(reponse.status >= 400)
+            if (!reponse.ok) {
+                if (reponse.status >= 400)
                     throw new Error(`Requête invalide : vérifiez les informations envoyées.`);
             }
             const data = await reponse.json();
@@ -31,7 +32,7 @@ async function getPlants() {
         }
 
         return JSON.parse(localStorage.getItem("plants"));
-    } catch(error){
+    } catch (error) {
         return [];
     }
 }
@@ -159,7 +160,7 @@ async function AfficherStats() {
     totalValeurLabel.textContent = `${valeurStock} DH`;
     totalCritiqueLabel.textContent = nonRepture;
     totalCategoryLabel.textContent = nbrCategory;
-    console.log(nbrCategory)
+    console.log(nbrCategory);
 
     ShowCritique(stockCritique);
 
@@ -317,9 +318,6 @@ async function GetCity(city) {
     }
 }
 
-const city = await GetCity("youssoufia");
-console.log(city);
-
 const nameRegex = /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/;
 
 function CheckValidSearch(input) {
@@ -412,7 +410,10 @@ searchCity.addEventListener("click", async (e) => {
     try {
         ActiveLoaders();
         ViderInfos();
+        localStorage.setItem("city", JSON.stringify(CityChoosed));
+        let cityMeteo = JSON.parse(localStorage.getItem("city"));
         const weather = await GetWeather(CityChoosed);
+        cityInput.value = cityMeteo.name;
         AfficherMeteo(weather);
         DesactivateLoaders();
     }
@@ -426,9 +427,25 @@ searchCity.addEventListener("click", async (e) => {
 try {
     ActiveLoaders();
 
-    const object = await GetWeather({ latitude: 32.24634, longitude: -8.52941 })
+    let object = null;
 
-    AfficherMeteo(object);
+    if(!localStorage.getItem("city")){
+        object = await GetWeather({ latitude: 32.24634, longitude: -8.52941 });
+        console.log(object)
+        CityChoosed.country = "Maroc";
+        CityChoosed.name = "Youssoufia";
+        CityChoosed.latitude = 32.24634;
+        CityChoosed.longitude = -8.52941;
+        CityChoosed.is_day = object.is_day;
+        console.log(CityChoosed)
+        localStorage.setItem("city", JSON.stringify(CityChoosed))
+    }else{
+        CityChoosed = JSON.parse(localStorage.getItem("city"));
+    }
+
+    const weather = await GetWeather(CityChoosed);
+
+    AfficherMeteo(weather);
 
 } catch (error) {
     tempTop.textContent = error.message;
