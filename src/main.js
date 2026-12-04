@@ -1,3 +1,4 @@
+import axios from "../node_modules/axios/dist/esm/axios.js";
 const select = document.getElementById('sections');
 select.addEventListener('change', (e) => {
     window.location.href = e.target.value;
@@ -20,12 +21,13 @@ let CityChoosed = {
 async function getPlants() {
     try {
         if (!localStorage.getItem("plants")) {
-            const reponse = await fetch("data/plants.json");
+            const reponse = await fetch("data/plant.json");
             if (!reponse.ok) {
-                if (reponse.status >= 400)
-                    throw new Error(`Requête invalide : vérifiez les informations envoyées.`);
+                throw new Error("Erreure: impossible de charger les plantes.");
             }
             const data = await reponse.json();
+            if (!Array.isArray(data?.plants))
+                throw new Error("Format du fichier invalide.");
             const plants = data.plants;
 
             localStorage.setItem("plants", JSON.stringify(plants));
@@ -317,7 +319,7 @@ async function GetCity(city) {
         if (error.response)
             throw new Error("Problème de serveur, réessayez plus tard.");
         if (error.request)
-            throw new Error("Erreur d'internet, vérifiez votre connexion.");
+            throw new Error("Impossible de contacter le service météo. Vérifiez votre connexion.");
         throw error;
     }
     finally {
@@ -345,7 +347,8 @@ cityInput.addEventListener("input", async () => {
 
 
         const cities = await GetCity(cityInput.value.trim().toLowerCase());
-        if (cities.length === 0) throw new Error(`Aucune ville avec le nom "${cityInput.value.trim()}"`)
+        if (cities.length === 0)
+            throw new Error(`Aucune ville avec le nom "${cityInput.value.trim()}"`)
 
         citiesList.replaceChildren();
         cities.forEach(city => {
@@ -407,7 +410,7 @@ async function GetWeather(object) {
         if (error.response)
             throw new Error("Problème de serveur, réessayez plus tard.");
         if (error.request)
-            throw new Error("Erreur d'internet, vérifiez votre connexion.");
+            throw new Error("Impossible de contacter le service météo. Vérifiez votre connexion.");
         throw error;
     }
 }

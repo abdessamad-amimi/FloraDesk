@@ -1,10 +1,7 @@
-export function AfficherPlants(data, container, emptyState) {
+export function AfficherPlants(data, container, emptyState, hasError) {
     container.replaceChildren();
-    if(data.length === 0){
-        emptyState.hidden = false;
-        return ;
-    }
-    emptyState.hidden = true
+    emptyState.hidden = hasError || data.length > 0;
+    if (data.length === 0) return;
     data.forEach(d => {
         const plantCard = document.createElement("div");
         plantCard.classList.add("plant-card");

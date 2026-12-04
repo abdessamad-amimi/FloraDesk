@@ -6,6 +6,8 @@ import { validateImage, validateName, validatePrice, validateQuantity, validateS
 let idModifier = null;
 let idSupprimer = null;
 
+let hasError = false;
+
 const nomError = document.querySelector("#nom-error").querySelector("p");
 const categorieError = document.querySelector("#categorie-error").querySelector("p");
 const expositionError = document.querySelector("#exposition-error").querySelector("p");
@@ -46,32 +48,39 @@ const emptyState = document.querySelector("#emptyState");
 const errorText = document.querySelector("#errorText");
 const errorState = document.querySelector("#errorState");
 
-const weatherLoader = document.querySelector(".weatherLoader");
+const loader = document.querySelector(".weatherLoader");
 
 async function getPlants() {
     try {
-        weatherLoader.hidden = false;
+        loader.hidden = false;
         errorState.hidden = true;
         if (!localStorage.getItem("plants")) {
             const reponse = await fetch("data/plants.json");
             if (!reponse.ok) {
-                if (reponse.status >= 400)
-                    throw new Error(`Requête invalide : vérifiez les informations envoyées.`);
+                throw new Error("Erreure: impossible de charger les plantes.");
             }
             const data = await reponse.json();
+            if (!Array.isArray(data?.plants))
+                throw new Error("Format du fichier invalide.");
             const plants = data.plants;
 
             localStorage.setItem("plants", JSON.stringify(plants));
         }
+        hasError = false;
 
         return JSON.parse(localStorage.getItem("plants"));
     } catch (error) {
         errorState.hidden = false;
-        errorText.textContent = error.message;
+        hasError = true;
+        if (error instanceof TypeError)
+            errorText.textContent = "Problème d'internet, verifier votre connexion.";
+        else if (error instanceof SyntaxError)
+            errorText.textContent = "Le fichier des plantes est illisible.";
+        else errorText.textContent = error.message;
         return [];
     }
     finally {
-        weatherLoader.hidden = true;
+        loader.hidden = true;
     }
 }
 
@@ -79,7 +88,7 @@ let plants = await getPlants();
 
 const plantCard = document.querySelector(".plants-grid");
 
-AfficherPlants(plants, plantCard, emptyState);
+AfficherPlants(plants, plantCard, emptyState, hasError);
 
 const plantsCount = document.querySelector("#plantsCount");
 
@@ -130,18 +139,18 @@ function AppliquerFiltrage() {
 
 sortSelect.addEventListener("change", () => {
     const filtredData = AppliquerFiltrage();
-    AfficherPlants(filtredData, plantCard, emptyState);
+    AfficherPlants(filtredData, plantCard, emptyState, hasError);
     ReloadCount(filtredData);
 });
 
 categoryFilter.addEventListener("change", () => {
     const filtredData = AppliquerFiltrage();
-    AfficherPlants(filtredData, plantCard, emptyState);
+    AfficherPlants(filtredData, plantCard, emptyState, hasError);
     ReloadCount(filtredData);
 });
 searchInput.addEventListener("input", () => {
     const filtredData = AppliquerFiltrage();
-    AfficherPlants(filtredData, plantCard, emptyState);
+    AfficherPlants(filtredData, plantCard, emptyState, hasError);
     ReloadCount(filtredData);
 });
 
@@ -149,7 +158,7 @@ resetFilters.addEventListener("click", () => {
     sortSelect.value = "default";
     categoryFilter.value = "tous";
     searchInput.value = "";
-    AfficherPlants(plants, plantCard, emptyState);
+    AfficherPlants(plants, plantCard, emptyState, hasError);
     ReloadCount(plants);
 })
 
@@ -284,7 +293,7 @@ plantCard.addEventListener("click", (event) => {
         idSupprimer = null;
 
         const filtredData = AppliquerFiltrage();
-        AfficherPlants(filtredData, plantCard, emptyState);
+        AfficherPlants(filtredData, plantCard, emptyState, hasError);
 
         ReloadCount(filtredData);
         ShowMessage("✔ Plante supprimée avec succée", "toast-error");
@@ -347,7 +356,7 @@ plantForm.addEventListener("submit", async (e) => {
     await Checkvalidate();
 
     const filtredData = AppliquerFiltrage();
-    AfficherPlants(filtredData, plantCard, emptyState);
+    AfficherPlants(filtredData, plantCard, emptyState, hasError);
 
     ReloadCount(filtredData);
 });
