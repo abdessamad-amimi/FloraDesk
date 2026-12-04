@@ -537,8 +537,43 @@ main {
     border: none;
 }
 
+.site-footer {
+    margin-top: 30px;
+    padding: 20px 16px;
+    text-align: center;
+    background: white;
+    border-top: 1px solid #e3e8e0;
+}
+
+.site-footer strong {
+    color: var(--main-color);
+}
+
+.site-footer p {
+    font-size: 13px;
+}
+
+.site-footer .footer-sub {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--second-color);
+}
+
 [hidden] {
     display: none !important;
+}
+
+.weatherLoader {
+    margin: 0 auto;
+    margin-top: 50px;
+    border: 5px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 5px solid var(--main-color);
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
 }
 
 @media (min-width: 600px) {

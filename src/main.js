@@ -1,5 +1,4 @@
 const select = document.getElementById('sections');
-
 select.addEventListener('change', (e) => {
     window.location.href = e.target.value;
 });
@@ -7,15 +6,15 @@ select.addEventListener('change', (e) => {
 const current = location.pathname.split('/').pop() || 'index.html';
 select.value = current;
 
+const weatherLoader = document.querySelectorAll(".weatherLoader");
+
 const CityChoosed = {
     id: null,
-    name: null,
-    country: null,
-    longitude: null,
-    latitude: null
+    name: "Youssoufia",
+    country: "Maroc",
+    longitude: -8.52941,
+    latitude: 32.24634
 }
-
-const conseil = "";
 
 async function getPlants() {
     if (!localStorage.getItem("plants")) {
@@ -60,6 +59,8 @@ let totalCritique = 0;
 
 let nonRepture = 0;
 
+let nbrCategory = 0;
+
 let aromatique = 0;
 let interieur = 0;
 let fruitière = 0;
@@ -77,6 +78,8 @@ function InitializeAll() {
 
     nonRepture = 0;
 
+    nbrCategory = 0
+
     aromatique = 0;
     interieur = 0;
     fruitière = 0;
@@ -88,6 +91,16 @@ function CalculerStats() {
     InitializeAll();
 
     plants = JSON.parse(localStorage.getItem("plants"));
+
+    const categorie = [];
+    plants.forEach(p => {
+        if (!categorie.includes(p.category)) {
+            nbrCategory++;
+            categorie.push(p.category);
+        }
+    });
+
+    nbrCategory = categorie.length;
 
     totalPlants = plants.reduce((acc, val) => acc + val.quantity, 0);
 
@@ -137,6 +150,8 @@ function AfficherStats() {
     totalLabel.textContent = totalPlants;
     totalValeurLabel.textContent = `${valeurStock} DH`;
     totalCritiqueLabel.textContent = nonRepture;
+    totalCategoryLabel.textContent = nbrCategory;
+    console.log(nbrCategory)
 
     ShowCritique(stockCritique);
 
@@ -174,23 +189,23 @@ function getConseil(temperature, rain, wind) {
     const conseils = [];
 
     if (temperature >= 35) {
-        conseils.push(["🌡️ Forte chaleur :","surveillez l'hydratation de vos plantes."]);
+        conseils.push(["🌡️ Forte chaleur :", "surveillez l'hydratation de vos plantes."]);
     }
 
     if (temperature <= 5) {
-        conseils.push(["❄️ Température très basse :","protégez les plantes sensibles au froid."]);
+        conseils.push(["❄️ Température très basse :", "protégez les plantes sensibles au froid."]);
     }
 
     if (rain >= 70) {
-        conseils.push(["🌧️ Risque élevé de pluie :","vérifiez l'humidité du sol avant d'arroser."]);
+        conseils.push(["🌧️ Risque élevé de pluie :", "vérifiez l'humidité du sol avant d'arroser."]);
     }
 
     if (wind >= 50) {
-        conseils.push(["💨 Vent fort :","protégez les plantes fragiles et stabilisez les pots."]);
+        conseils.push(["💨 Vent fort :", "protégez les plantes fragiles et stabilisez les pots."]);
     }
 
     if (conseils.length === 0) {
-        conseils.push(["🌱 Conditions favorables :","continuez à surveiller régulièrement vos plantes."]);
+        conseils.push(["🌱 Conditions favorables :", "continuez à surveiller régulièrement vos plantes."]);
     }
 
     return conseils;
@@ -220,6 +235,10 @@ function AfficherMeteo(weather) {
     const conseil = getConseil(weather.temperature_2m, weather.precipitation, weather.wind_speed_10m);
 
     pConseil.replaceChildren();
+    const div = document.createElement("div");
+    div.className = "weatherLoader loader";
+    div.hidden = true;
+    pConseil.append(div);
 
     conseil.forEach(conseil => {
         const h3 = document.createElement("h3");
@@ -245,37 +264,49 @@ const suggetionsDiv = document.querySelector("#suggetionsDiv");
 const loaderDiv = document.querySelector("#loaderDiv");
 
 function ViderInfos() {
-    cityName.textContent = "-";
+    cityName.textContent = "";
     country.textContent = "";
-    tempTop.textContent = "-";
-    humidity.textContent = "-";
-    wind.textContent = "-";
-    precipitation.textContent = "-";
-    tempDegrès.textContent = "-";
+    tempTop.textContent = "";
+    humidity.textContent = "";
+    wind.textContent = "";
+    precipitation.textContent = "";
+    tempDegrès.textContent = "";
+    isDay.hidden = true;
+    isNight.hidden = true;
+    pConseil.replaceChildren();
 }
 
-function Initialize() {
-    cityName.textContent = "Veuillez rechercher une ville.";
-    ViderInfos();
+function ActiveLoaders() {
+    weatherLoader.forEach(weather => {
+        weather.hidden = false;
+    })
 }
 
-Initialize();
+function DesactivateLoaders() {
+    weatherLoader.forEach(weather => {
+        weather.hidden = true;
+    })
+}
 
 async function GetCity(city) {
     try {
-        const api = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=5&language=en&format=json`;
+        loaderDiv.hidden = false;
+        const api = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=5&language=fr&format=json`;
 
         const reponse = await axios.get(api);
 
-        if (!reponse.data.results)
-            throw new Error("mdina makaynach");
-
-        return reponse.data.results;
+        return reponse.data.results ?? [];
     }
     catch (error) {
-        return false;
+        if (error.response)
+            throw new Error("Problème de serveur, réessayez plus tard.");
+        if (error.request)
+            throw new Error("Erreur d'internet, vérifiez votre connexion.");
+        throw error;
     }
-
+    finally {
+        loaderDiv.hidden = true;
+    }
 }
 
 const city = await GetCity("youssoufia");
@@ -299,10 +330,9 @@ cityInput.addEventListener("input", async () => {
             throw new Error(valid);
         }
 
-        loaderDiv.hidden = false;
 
         const cities = await GetCity(cityInput.value.trim().toLowerCase());
-        if (!cities) throw new Error(`Aucune ville avec le nom "${cityInput.value.trim()}"`)
+        if (cities.length === 0) throw new Error(`Aucune ville avec le nom "${cityInput.value.trim()}"`)
 
         citiesList.replaceChildren();
         cities.forEach(city => {
@@ -345,44 +375,55 @@ cityInput.addEventListener("input", async () => {
         li.append(span);
         citiesList.append(li);
     }
-    finally {
-        loaderDiv.hidden = true;
-    }
 });
 
 function Erreure(messsage) {
     cityName.textContent = messsage;
-    ViderInfos();
+    ActiveLoaders();
 }
 
 async function GetWeather(object) {
     const api = `https://api.open-meteo.com/v1/forecast?latitude=${object.latitude}&longitude=${object.longitude}&current=temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m,precipitation,apparent_temperature,is_day`;
 
     try {
-
         const reponse = await axios.get(api);
-
-        const status = reponse.status;
-
-        if (status >= 400)
-            throw new Error("Problème de serveur, réessayez plus tard.");
 
         return reponse.data.current;
     }
     catch (error) {
-        return error.message;
+        if (error.response)
+            throw new Error("Problème de serveur, réessayez plus tard.");
+        if (error.request)
+            throw new Error("Erreur d'internet, vérifiez votre connexion.");
+        throw error;
     }
 }
 
 searchCity.addEventListener("click", async (e) => {
     e.preventDefault();
-    ViderInfos();
-    let weather = null;
     try {
-        weather = await GetWeather(CityChoosed);
+        ActiveLoaders();
+        ViderInfos();
+        const weather = await GetWeather(CityChoosed);
         AfficherMeteo(weather);
+        DesactivateLoaders();
     }
     catch (error) {
-        cityName.textContent = error.message;
+        ViderInfos();
+        DesactivateLoaders();
+        tempTop.textContent = error.message;
     }
-})
+});
+
+try {
+    ActiveLoaders();
+
+    const object = await GetWeather({ latitude: 32.24634, longitude: -8.52941 })
+
+    AfficherMeteo(object);
+
+} catch (error) {
+    tempTop.textContent = error.message;
+} finally {
+    DesactivateLoaders();
+}

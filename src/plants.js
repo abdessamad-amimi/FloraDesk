@@ -44,16 +44,34 @@ const toastContainer = document.querySelector("#toast-container");
 
 const emptyState = document.querySelector("#emptyState");
 
+const errorText = document.querySelector("#errorText");
+const errorState = document.querySelector("#errorState");
+
+const weatherLoader = document.querySelector(".weatherLoader");
+
 async function getPlants() {
-    if (!localStorage.getItem("plants")) {
-        const reponse = await fetch("data/plants.json");
-        const data = await reponse.json();
-        const plants = data.plants;
+    try {
+        
+        errorState.hidden = true;
+        if (!localStorage.getItem("plants")) {
+            const reponse = await fetch("data/plant.json");
+            if(!reponse.ok){
+                if(reponse.status >= 400)
+                    throw new Error(`Requête invalide : vérifiez les informations envoyées.`);
+            }
+            const data = await reponse.json();
+            const plants = data.plants;
 
-        localStorage.setItem("plants", JSON.stringify(plants));
+            localStorage.setItem("plants", JSON.stringify(plants));
+        }
+
+        return JSON.parse(localStorage.getItem("plants"));
+    } catch(error){
+        errorState.hidden = false;
+        errorText.textContent = error.message;
     }
-
-    return JSON.parse(localStorage.getItem("plants"));
+    finally{
+    }
 }
 
 let plants = await getPlants();
@@ -140,7 +158,7 @@ async function Checkvalidate() {
     if (valid !== "") validity = false;
 
     valid = await validateImage(image.value);
-    if(valid !== "") validity = false;
+    if (valid !== "") validity = false;
 
     if (validity) {
         btnSubmit.classList.remove("disabled");
@@ -189,9 +207,10 @@ quantiteInput.addEventListener("input", async () => {
     await Checkvalidate();
 });
 
-image.addEventListener("input" , async () => {
+
+image.addEventListener("input", async () => {
     valid = await validateImage(image.value);
-    if(valid !== "") imageError.textContent = valid;
+    if (valid !== "") imageError.textContent = valid;
     else imageError.textContent = "";
     await Checkvalidate();
 })

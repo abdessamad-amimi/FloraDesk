@@ -1,3 +1,4 @@
+
 :root {
     --main-color: #296145;
     --second-color: #6b7a70;
@@ -310,6 +311,12 @@ main {
     padding: 20px;
 }
 
+.location-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
 .location-header h2 {
     font-size: 18px;
 }
@@ -321,6 +328,10 @@ main {
     padding: 16px;
     background: #e6f0e9;
     border-radius: 12px;
+}
+
+.weather-main > .weatherLoader {
+    margin: 0 auto;
 }
 
 .weather-icon {
@@ -345,13 +356,20 @@ main {
 }
 
 .weather-detail {
+    position: relative;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 10px;
+    min-height: 100px;
     padding: 12px;
     background: #f7f7f0;
     border: 1px solid #e3e8e0;
     border-radius: 12px;
+}
+
+.weather-detail > .weatherLoader {
+    align-self: center;
 }
 
 .detail-label {
@@ -440,7 +458,7 @@ main {
 }
 
 .loader {
-    margin-top: -25px;
+    margin: 0 auto;
     border: 7px solid #f3f3f3;
     border-radius: 50%;
     border-top: 7px solid var(--main-color);
@@ -459,13 +477,19 @@ main {
 }
 
 #conseil {
+    position: relative;
+    min-height: 55px;
     background-color: #f0f5ed;
     border-left: 4px solid #296145;
     border-radius: 8px;
     padding: 15px;
 }
 
-#conseil > div{
+#conseil > .weatherLoader {
+    align-self: center;
+}
+
+#conseil > div {
     display: flex;
     flex-direction: row;
     align-items: center !important;
@@ -482,6 +506,40 @@ main {
     font-size: 11px;
     line-height: 1.6;
     margin: 0;
+}
+
+.weatherLoader {
+    margin: 0 auto;
+    border: 10px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 5px solid var(--main-color);
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+}
+
+.site-footer {
+    margin-top: 30px;
+    padding: 20px 16px;
+    text-align: center;
+    background: white;
+    border-top: 1px solid #e3e8e0;
+}
+
+.site-footer strong {
+    color: var(--main-color);
+}
+
+.site-footer p {
+    font-size: 13px;
+}
+
+.site-footer .footer-sub {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--second-color);
 }
 
 @-webkit-keyframes spin {
