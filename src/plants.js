@@ -57,11 +57,9 @@ async function getPlants() {
         if (!localStorage.getItem("plants")) {
             const reponse = await fetch("data/plants.json");
             if (!reponse.ok) {
-                throw new Error("Erreure: impossible de charger les plantes.");
+                throw new Error("Erreur: impossible de charger les plantes.");
             }
             const data = await reponse.json();
-            if (!Array.isArray(data?.plants))
-                throw new Error("Format du fichier invalide.");
             const plants = data.plants;
 
             localStorage.setItem("plants", JSON.stringify(plants));
@@ -72,11 +70,7 @@ async function getPlants() {
     } catch (error) {
         errorState.hidden = false;
         hasError = true;
-        if (error instanceof TypeError)
-            errorText.textContent = "Problème d'internet, verifier votre connexion.";
-        else if (error instanceof SyntaxError)
-            errorText.textContent = "Le fichier des plantes est illisible.";
-        else errorText.textContent = error.message;
+        errorText.textContent = error.message;
         return [];
     }
     finally {
@@ -164,8 +158,6 @@ resetFilters.addEventListener("click", () => {
 
 const patterns = {
     name: /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/,
-    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-    phone: /^\+?[0-9]{8,15}$/,
     positive: /^[0-9]+$/,
     decimal: /^\d+(\.\d{1,2})?$/
 };

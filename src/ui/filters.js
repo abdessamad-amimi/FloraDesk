@@ -5,22 +5,14 @@ export function Trie(ordre, data) {
         return data;
 
     if (ordre === "name-asc")
-        return orderedData.sort((a, b) => {
-            const nameA = a.name.toLowerCase();
-            const nameB = b.name.toLowerCase();
-            if (nameA < nameB) return -1;
-            if (nameA > nameB) return 1;
-            return 0;
-        });
+        return orderedData.sort((a, b) => 
+            a.name.localeCompare(b.name, "fr", { sensitivity: "base" })
+        );
 
     if (ordre === "name-desc")
-        return orderedData.sort((a, b) => {
-            const nameA = a.name.toLowerCase();
-            const nameB = b.name.toLowerCase();
-            if (nameA < nameB) return 1;
-            if (nameA > nameB) return -1;
-            return 0;
-        });
+        return orderedData.sort((a, b) =>
+            b.name.localeCompare(a.name, "fr", { sensitivity: "base" })
+        );
 
     if (ordre === "price-asc")
         return orderedData.sort((a, b) => a.price - b.price);

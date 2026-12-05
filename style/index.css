@@ -1,4 +1,3 @@
-
 :root {
     --main-color: #296145;
     --second-color: #6b7a70;
@@ -336,7 +335,7 @@ main {
     border-radius: 12px;
 }
 
-.weather-main > .weatherLoader {
+.weather-main>.weatherLoader {
     margin: 0 auto;
 }
 
@@ -374,7 +373,7 @@ main {
     border-radius: 12px;
 }
 
-.weather-detail > .weatherLoader {
+.weather-detail>.weatherLoader {
     align-self: center;
 }
 
@@ -491,11 +490,11 @@ main {
     padding: 15px;
 }
 
-#conseil > .weatherLoader {
+#conseil>.weatherLoader {
     align-self: center;
 }
 
-#conseil > div {
+#conseil>div {
     display: flex;
     flex-direction: row;
     align-items: center !important;
@@ -547,6 +546,42 @@ main {
     font-size: 11px;
     color: var(--second-color);
 }
+
+.stats {
+    position: relative;
+}
+
+.minimizeSection {
+    height: 200px;
+    overflow: hidden;
+}
+
+#ErrorFetch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    background-color: #f7f7f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+#ErrorFetch > p {
+    color: red;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.errorFont {
+    font-weight: bold !important;
+    font-size: 1rem !important;
+}
+
+
 
 @-webkit-keyframes spin {
     0% {

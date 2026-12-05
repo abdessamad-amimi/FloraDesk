@@ -18,16 +18,22 @@ let CityChoosed = {
     is_day: null
 }
 
+const ErrorFetch = document.querySelector("#ErrorFetch");
+
+const statsSection = document.querySelector("#statsSection");
+
+const currentWeather = document.querySelector(".current-weather");
+
 async function getPlants() {
     try {
+        ErrorFetch.hidden = true;
+        statsSection.classList.remove("minimizeSection");
         if (!localStorage.getItem("plants")) {
-            const reponse = await fetch("data/plant.json");
+            const reponse = await fetch("data/plants.json");
             if (!reponse.ok) {
-                throw new Error("Erreure: impossible de charger les plantes.");
+                throw new Error("Erreur: impossible de charger les plantes.");
             }
             const data = await reponse.json();
-            if (!Array.isArray(data?.plants))
-                throw new Error("Format du fichier invalide.");
             const plants = data.plants;
 
             localStorage.setItem("plants", JSON.stringify(plants));
@@ -35,6 +41,9 @@ async function getPlants() {
 
         return JSON.parse(localStorage.getItem("plants"));
     } catch (error) {
+        ErrorFetch.hidden = false;
+        statsSection.classList.add("minimizeSection");
+        ErrorFetch.querySelector("p").textContent = error.message;
         return [];
     }
 }
@@ -319,7 +328,7 @@ async function GetCity(city) {
         if (error.response)
             throw new Error("Problème de serveur, réessayez plus tard.");
         if (error.request)
-            throw new Error("Impossible de contacter le service météo. Vérifiez votre connexion.");
+            throw new Error("Impossible de contacter le serveur. Vérifiez votre connexion.");
         throw error;
     }
     finally {
@@ -410,7 +419,7 @@ async function GetWeather(object) {
         if (error.response)
             throw new Error("Problème de serveur, réessayez plus tard.");
         if (error.request)
-            throw new Error("Impossible de contacter le service météo. Vérifiez votre connexion.");
+            throw new Error("Impossible de contacter le serveur. Vérifiez votre connexion.");
         throw error;
     }
 }
@@ -418,6 +427,7 @@ async function GetWeather(object) {
 searchCity.addEventListener("click", async (e) => {
     e.preventDefault();
     try {
+        tempTop.classList.remove("errorFont");
         ActiveLoaders();
         ViderInfos();
         localStorage.setItem("city", JSON.stringify(CityChoosed));
@@ -428,6 +438,7 @@ searchCity.addEventListener("click", async (e) => {
         DesactivateLoaders();
     }
     catch (error) {
+        tempTop.classList.add("errorFont");
         ViderInfos();
         DesactivateLoaders();
         tempTop.textContent = error.message;
@@ -436,6 +447,7 @@ searchCity.addEventListener("click", async (e) => {
 
 try {
     ActiveLoaders();
+    tempTop.classList.remove("errorFont");
 
     let object = null;
 
@@ -458,6 +470,7 @@ try {
     AfficherMeteo(weather);
 
 } catch (error) {
+    tempTop.classList.add("errorFont");
     tempTop.textContent = error.message;
 } finally {
     DesactivateLoaders();
