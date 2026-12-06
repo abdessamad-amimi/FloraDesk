@@ -150,7 +150,7 @@ searchInput.addEventListener("input", () => {
 
 resetFilters.addEventListener("click", () => {
     sortSelect.value = "default";
-    categoryFilter.value = "tous";
+    categoryFilter.value = "";
     searchInput.value = "";
     AfficherPlants(plants, plantCard, emptyState, hasError);
     ReloadCount(plants);
