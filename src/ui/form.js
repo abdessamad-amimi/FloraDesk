@@ -1,7 +1,13 @@
 export function ResetInputs(...inputs){
     inputs.forEach(input => {
         input.value = "";
-    })
+    });
+}
+
+export function EmptyErrors(...labels){
+    labels.forEach(label => {
+        label.textContent = "";
+    });
 }
 
 export function FillInputs(inputs, values) {

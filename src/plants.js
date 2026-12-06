@@ -1,11 +1,15 @@
 import { AfficherPlants } from "./ui/cards.js";
 import { Filtre, Recherche, Trie } from "./ui/filters.js";
-import { AddPlant, DeletePlant, EditPlant, FillInputs, ResetInputs } from "./ui/form.js";
+import { AddPlant, DeletePlant, EditPlant, EmptyErrors, FillInputs, ResetInputs } from "./ui/form.js";
 import { validateImage, validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
 
 const select = document.getElementById('sections');
+const basePath = location.hostname.includes("github.io")
+    ? "/FloraDesk/"
+    : "/";
+
 select.addEventListener('change', (e) => {
-    location.href = e.target.value;
+    location.href = basePath + e.target.value;
 });
 
 select.value = location.pathname.split('/')[1];
@@ -365,6 +369,7 @@ btnCancel.addEventListener("click", async (e) => {
     ResetInputs(nomInput, prixInput, quantiteInput, categorieInput, image, expositionInput);
     btnSubmit.textContent = "Ajouter la plante";
     idModifier = null;
+    EmptyErrors(nomError, categorieError, expositionError, quantiteError, prixError, imageError);
     RemoveDisabled()
     await Checkvalidate();
 });

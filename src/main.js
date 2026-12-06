@@ -1,8 +1,10 @@
-
-
 const select = document.getElementById('sections');
-select.addEventListener("change" , (e) => {
-    location.href = e.target.value;
+const basePath = location.hostname.includes("github.io")
+    ? "/FloraDesk/"
+    : "/";
+
+select.addEventListener('change', (e) => {
+    location.href = basePath + e.target.value;
 });
 
 select.value = location.pathname.split("/")[1];
