@@ -1,11 +1,11 @@
 import axios from "../node_modules/axios/dist/esm/axios.js";
+
 const select = document.getElementById('sections');
-select.addEventListener('change', (e) => {
-    window.location.href = e.target.value;
+select.addEventListener("change" , (e) => {
+    location.href = e.target.value;
 });
 
-const current = location.pathname.split('/').pop() || 'index.html';
-select.value = current;
+select.value = location.pathname.split("/")[1];
 
 const weatherLoader = document.querySelectorAll(".weatherLoader");
 

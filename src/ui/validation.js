@@ -45,7 +45,7 @@ export function validateQuantity(input, pattern) {
 }
 
 function IsValidImage(url) {
-    return new Promise((resolve) => {
+    return new Promise(resolve => {
         const img = new Image();
 
         img.onload = () => resolve(true);
@@ -57,7 +57,6 @@ function IsValidImage(url) {
 
 export async function validateImage(input) {
     const url = input;
-    console.log(url)
 
     if(url === "") return "";
 
@@ -65,7 +64,7 @@ export async function validateImage(input) {
 
     if (!isValid) {
         return "Entrer un URL d'une image valid.";
-    } else {
-        return "";
     }
+    
+    return "";
 }

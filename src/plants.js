@@ -3,6 +3,13 @@ import { Filtre, Recherche, Trie } from "./ui/filters.js";
 import { AddPlant, DeletePlant, EditPlant, FillInputs, ResetInputs } from "./ui/form.js";
 import { validateImage, validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
 
+const select = document.getElementById('sections');
+select.addEventListener('change', (e) => {
+    location.href = e.target.value;
+});
+
+select.value = location.pathname.split('/')[1];
+
 let idModifier = null;
 let idSupprimer = null;
 
@@ -385,11 +392,3 @@ function ShowMessage(content, style) {
         toastContainer.hidden = true
     }, 3000);
 }
-const select = document.getElementById('sections');
-
-select.addEventListener('change', (e) => {
-    window.location.href = e.target.value;
-});
-
-const current = location.pathname.split('/').pop() || 'index.html';
-select.value = current;
