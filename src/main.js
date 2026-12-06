@@ -1,4 +1,4 @@
-import axios from "../node_modules/axios/dist/esm/axios.js";
+
 
 const select = document.getElementById('sections');
 select.addEventListener("change" , (e) => {
