@@ -4,12 +4,8 @@ import { AddPlant, DeletePlant, EditPlant, EmptyErrors, FillInputs, ResetInputs 
 import { validateImage, validateName, validatePrice, validateQuantity, validateSelect } from "./ui/validation.js";
 
 const select = document.getElementById('sections');
-const basePath = location.hostname.includes("github.io")
-    ? "/FloraDesk/"
-    : "/";
-
 select.addEventListener('change', (e) => {
-    location.href = basePath + e.target.value;
+    location.href = e.target.value;
 });
 
 select.value = location.pathname.split('/')[1];
